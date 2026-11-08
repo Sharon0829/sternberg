@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图片情绪评定问卷</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f4f5f7; color: #222;
+  }
+  .screen { max-width: 760px; margin: 0 auto; padding: 32px 20px 60px; }
+  h1 { font-size: 24px; text-align: center; }
+  .card { background: #fff; border-radius: 12px; padding: 24px 26px; box-shadow: 0 2px 10px rgba(0,0,0,.06); margin-bottom: 18px; }
+  .row { margin: 12px 0; }
+  label.q { display: block; font-weight: 600; margin-bottom: 6px; }
+  input[type=text], input[type=number] { width: 100%; padding: 10px 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; }
+  .sex-group { display: flex; gap: 16px; }
+  .btn {
+    display: block; width: 100%; padding: 14px; font-size: 17px; font-weight: 600; color: #fff;
+    background: #2f6fed; border: none; border-radius: 10px; cursor: pointer;
+  }
+  .btn:disabled { background: #b7c6e6; cursor: not-allowed; }
+  .btn.secondary { background: #888; }
+
+  /* 进度条 */
+  #progressbar { height: 8px; background: #e2e5ea; border-radius: 5px; overflow: hidden; margin: 8px 0 4px; }
+  #progressfill { height: 100%; width: 0; background: #2f6fed; transition: width .2s; }
+  #progresstext { text-align: center; color: #666; font-size: 14px; margin-bottom: 8px; }
+
+  /* 图片 */
+  #imgwrap { text-align: center; margin: 12px 0; }
+  #img { max-width: 100%; max-height: 46vh; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+
+  /* 量表 */
+  .scale-title { font-weight: 600; margin: 18px 0 6px; }
+  .scale { display: flex; gap: 6px; }
+  .scale-btn {
+    flex: 1; border: 1.5px solid #cfd4dc; background: #fafbfc; border-radius: 9px; padding: 8px 2px;
+    cursor: pointer; text-align: center; transition: all .1s;
+  }
+  .scale-btn .num { display: block; font-size: 18px; font-weight: 700; color: #333; }
+  .scale-btn .lab { display: block; font-size: 11px; color: #777; margin-top: 3px; line-height: 1.25; }
+  .scale-btn.sel { border-color: #2f6fed; background: #eaf1ff; }
+  .scale-btn.sel .num { color: #2f6fed; }
+  .scale-btn.sel .lab { color: #2f6fed; }
+
+  /* 休息弹窗 */
+  #overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #overlay .box { background: #fff; border-radius: 14px; padding: 32px; max-width: 420px; text-align: center; }
+  .note { color: #888; font-size: 14px; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+  <!-- ① 说明页 -->
+  <div class="screen" id="screen-intro">
+    <h1>图片情绪评定问卷</h1>
+    <div class="card">
+      <p>感谢你参与本次评定。接下来会依次呈现一些图片，请你根据<b>看到图片时的即时感受</b>，从两个维度给每张图打分（各 7 级），<b>不要思考太久，凭第一感觉即可</b>。</p>
+      <p><b>① 愉快程度</b>：这张图片让你感觉有多不愉快 / 愉快？<br>
+      1=非常不愉快，2=不愉快，3=稍不愉快，4=中性，5=稍愉快，6=愉快，7=非常愉快</p>
+      <p><b>② 激动程度</b>：这张图片让你感觉有多平静 / 激动？<br>
+      1=非常平静，2=平静，3=稍平静，4=中等，5=稍激动，6=激动，7=非常激动</p>
+      <p style="background:#fff8e1;border-left:3px solid #f0b429;padding:10px 12px;border-radius:6px;">⚠️ 注意：② 的「激动程度」指的是感受的<b>强烈程度</b>（平静 ↔ 兴奋/紧张），<b>与愉快不愉快无关</b>。比如：平静的海滩照片可能很愉快但<b>不激动</b>；车祸照片可能很不愉快但<b>很激动</b>。</p>
+      <p class="note">共 144 张图片，大约需要 15–20 分钟，中途会安排一次休息。你的回答仅用于学术研究，请放心作答。</p>
+      <button class="btn" onclick="show('screen-info')">我已了解，开始</button>
+    </div>
+  </div>
+
+  <!-- ② 个人信息页 -->
+  <div class="screen hidden" id="screen-info">
+    <h1>填写信息</h1>
+    <div class="card">
+      <div class="row">
+        <label class="q">编号（请填写发放给你的编号）</label>
+        <input type="text" id="pid" placeholder="如：001">
+      </div>
+      <div class="row">
+        <label class="q">性别</label>
+        <div class="sex-group">
+          <label><input type="radio" name="sex" value="男"> 男</label>
+          <label><input type="radio" name="sex" value="女"> 女</label>
+        </div>
+      </div>
+      <div class="row">
+        <label class="q">年龄</label>
+        <input type="number" id="age" placeholder="如：20" min="16" max="40">
+      </div>
+      <button class="btn" onclick="start()">开始评定</button>
+    </div>
+  </div>
+
+  <!-- ③ 评定页 -->
+  <div class="screen hidden" id="screen-rating">
+    <div id="progressbar"><div id="progressfill"></div></div>
+    <div id="progresstext"></div>
+    <div class="card">
+      <div id="imgwrap"><img id="img" alt=""></div>
+      <div class="scale-title">① 这张图片让你感觉有多不愉快 / 愉快？</div>
+      <div class="scale" id="valence-scale"></div>
+      <div class="scale-title">② 这张图片让你感觉有多平静 / 激动？</div>
+      <div class="scale" id="arousal-scale"></div>
+      <div class="row" style="margin-top:20px;">
+        <button class="btn" id="next" disabled onclick="nextTrial()">下一张</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ 完成页 -->
+  <div class="screen hidden" id="screen-done">
+    <h1>感谢参与！</h1>
+    <div class="card">
+      <p>评定已完成，你的结果文件将自动下载（文件名以你的编号开头）。</p>
+      <p>请把下载到的 <b>CSV 文件</b>发回给实验主试。</p>
+      <p class="note" id="done-note"></p>
+    </div>
+  </div>
+
+  <!-- 休息弹窗 -->
+  <div id="overlay">
+    <div class="box">
+      <h2>中途休息</h2>
+      <p>你已完成一半评定，请休息 1–2 分钟，再点击下面的按钮继续。</p>
+      <button class="btn" onclick="closeBreak()">继续评定</button>
+    </div>
+  </div>
+
+<script>
+const IMAGES = [{"p": "neg/Car_crash_1.jpg", "c": "neg"}, {"p": "neg/Car_crash_2.jpg", "c": "neg"}, {"p": "neg/Car_crash_3.jpg", "c": "neg"}, {"p": "neg/Cemetery_5.jpg", "c": "neg"}, {"p": "neg/Destruction_10.jpg", "c": "neg"}, {"p": "neg/Destruction_2.jpg", "c": "neg"}, {"p": "neg/Destruction_3.jpg", "c": "neg"}, {"p": "neg/Destruction_4.jpg", "c": "neg"}, {"p": "neg/Destruction_5.jpg", "c": "neg"}, {"p": "neg/Destruction_6.jpg", "c": "neg"}, {"p": "neg/Destruction_7.jpg", "c": "neg"}, {"p": "neg/Destruction_8.jpg", "c": "neg"}, {"p": "neg/Dirt_1.jpg", "c": "neg"}, {"p": "neg/Explosion_1.jpg", "c": "neg"}, {"p": "neg/Explosion_2.jpg", "c": "neg"}, {"p": "neg/Explosion_3.jpg", "c": "neg"}, {"p": "neg/Explosion_4.jpg", "c": "neg"}, {"p": "neg/Explosion_5.jpg", "c": "neg"}, {"p": "neg/Explosion_6.jpg", "c": "neg"}, {"p": "neg/Fire_10.jpg", "c": "neg"}, {"p": "neg/Fire_11.jpg", "c": "neg"}, {"p": "neg/Fire_2.jpg", "c": "neg"}, {"p": "neg/Fire_3.jpg", "c": "neg"}, {"p": "neg/Fire_5.jpg", "c": "neg"}, {"p": "neg/Fire_6.jpg", "c": "neg"}, {"p": "neg/Fire_7.jpg", "c": "neg"}, {"p": "neg/Fire_9.jpg", "c": "neg"}, {"p": "neg/Flood_1.jpg", "c": "neg"}, {"p": "neg/Flood_2.jpg", "c": "neg"}, {"p": "neg/Flood_3.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_1.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_2.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_3.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_4.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_5.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_6.jpg", "c": "neg"}, {"p": "neg/Garbage_dump_8.jpg", "c": "neg"}, {"p": "neg/Jail_1.jpg", "c": "neg"}, {"p": "neg/Jail_2.jpg", "c": "neg"}, {"p": "neg/Jail_4.jpg", "c": "neg"}, {"p": "neg/Plane_crash_3.jpg", "c": "neg"}, {"p": "neg/Pollution_1.jpg", "c": "neg"}, {"p": "neg/Soldiers_10.jpg", "c": "neg"}, {"p": "neg/Tornado_1.jpg", "c": "neg"}, {"p": "neg/Volcano_2.jpg", "c": "neg"}, {"p": "neg/War_2.jpg", "c": "neg"}, {"p": "neg/War_5.jpg", "c": "neg"}, {"p": "neg/War_8.jpg", "c": "neg"}, {"p": "neu/Bar_1.jpg", "c": "neu"}, {"p": "neu/Bar_2.jpg", "c": "neu"}, {"p": "neu/Building_1.jpg", "c": "neu"}, {"p": "neu/Building_2.jpg", "c": "neu"}, {"p": "neu/Camping_10.jpg", "c": "neu"}, {"p": "neu/Celebration_2.jpg", "c": "neu"}, {"p": "neu/Cold_5.jpg", "c": "neu"}, {"p": "neu/Grass_1.jpg", "c": "neu"}, {"p": "neu/Grass_2.jpg", "c": "neu"}, {"p": "neu/Grass_3.jpg", "c": "neu"}, {"p": "neu/Grass_4.jpg", "c": "neu"}, {"p": "neu/Grass_5.jpg", "c": "neu"}, {"p": "neu/Grass_6.jpg", "c": "neu"}, {"p": "neu/Grass_7.jpg", "c": "neu"}, {"p": "neu/House_1.jpg", "c": "neu"}, {"p": "neu/Lightning_1.jpg", "c": "neu"}, {"p": "neu/Lightning_3.jpg", "c": "neu"}, {"p": "neu/Memorial_1.jpg", "c": "neu"}, {"p": "neu/Moon_1.jpg", "c": "neu"}, {"p": "neu/Neutral_pose_2.jpg", "c": "neu"}, {"p": "neu/Parachuting_1.jpg", "c": "neu"}, {"p": "neu/Parasailing_3.jpg", "c": "neu"}, {"p": "neu/Path_1.jpg", "c": "neu"}, {"p": "neu/Performance_2.jpg", "c": "neu"}, {"p": "neu/Road_1.jpg", "c": "neu"}, {"p": "neu/Rollercoaster_3.jpg", "c": "neu"}, {"p": "neu/Sailing_1.jpg", "c": "neu"}, {"p": "neu/Sailing_3.jpg", "c": "neu"}, {"p": "neu/Skijump_1.jpg", "c": "neu"}, {"p": "neu/Skijump_2.jpg", "c": "neu"}, {"p": "neu/Sky_1.jpg", "c": "neu"}, {"p": "neu/Skydiving_1.jpg", "c": "neu"}, {"p": "neu/Snow_1.jpg", "c": "neu"}, {"p": "neu/Snow_2.jpg", "c": "neu"}, {"p": "neu/Snow_3.jpg", "c": "neu"}, {"p": "neu/Snow_5.jpg", "c": "neu"}, {"p": "neu/Solar_panel_1.jpg", "c": "neu"}, {"p": "neu/Soldiers_4.jpg", "c": "neu"}, {"p": "neu/Street_1.jpg", "c": "neu"}, {"p": "neu/Street_2.jpg", "c": "neu"}, {"p": "neu/Street_3.jpg", "c": "neu"}, {"p": "neu/Street_4.jpg", "c": "neu"}, {"p": "neu/Thunderstorm_2.jpg", "c": "neu"}, {"p": "neu/Thunderstorm_5.jpg", "c": "neu"}, {"p": "neu/Thunderstorm_9.jpg", "c": "neu"}, {"p": "neu/Traffic_1.jpg", "c": "neu"}, {"p": "neu/Waterfall_1.jpg", "c": "neu"}, {"p": "neu/Wedding_12.jpg", "c": "neu"}, {"p": "pos/Beach_1.jpg", "c": "pos"}, {"p": "pos/Beach_2.jpg", "c": "pos"}, {"p": "pos/Beach_4.jpg", "c": "pos"}, {"p": "pos/Beach_5.jpg", "c": "pos"}, {"p": "pos/Beach_6.jpg", "c": "pos"}, {"p": "pos/Beach_7.jpg", "c": "pos"}, {"p": "pos/Beach_8.jpg", "c": "pos"}, {"p": "pos/Birthday_1.jpg", "c": "pos"}, {"p": "pos/Bridge_1.jpg", "c": "pos"}, {"p": "pos/Fireworks_1.jpg", "c": "pos"}, {"p": "pos/Fireworks_2.jpg", "c": "pos"}, {"p": "pos/Fireworks_3.jpg", "c": "pos"}, {"p": "pos/Fireworks_4.jpg", "c": "pos"}, {"p": "pos/Fireworks_5.jpg", "c": "pos"}, {"p": "pos/Fireworks_6.jpg", "c": "pos"}, {"p": "pos/Fireworks_7.jpg", "c": "pos"}, {"p": "pos/Galaxy_1.jpg", "c": "pos"}, {"p": "pos/Galaxy_2.jpg", "c": "pos"}, {"p": "pos/Galaxy_5.jpg", "c": "pos"}, {"p": "pos/Galaxy_7.jpg", "c": "pos"}, {"p": "pos/Lake_1.jpg", "c": "pos"}, {"p": "pos/Lake_10.jpg", "c": "pos"}, {"p": "pos/Lake_11.jpg", "c": "pos"}, {"p": "pos/Lake_12.jpg", "c": "pos"}, {"p": "pos/Lake_13.jpg", "c": "pos"}, {"p": "pos/Lake_14.jpg", "c": "pos"}, {"p": "pos/Lake_15.jpg", "c": "pos"}, {"p": "pos/Lake_16.jpg", "c": "pos"}, {"p": "pos/Lake_17.jpg", "c": "pos"}, {"p": "pos/Lake_2.jpg", "c": "pos"}, {"p": "pos/Lake_3.jpg", "c": "pos"}, {"p": "pos/Lake_4.jpg", "c": "pos"}, {"p": "pos/Lake_5.jpg", "c": "pos"}, {"p": "pos/Lake_7.jpg", "c": "pos"}, {"p": "pos/Lake_8.jpg", "c": "pos"}, {"p": "pos/Lake_9.jpg", "c": "pos"}, {"p": "pos/Nature_1.jpg", "c": "pos"}, {"p": "pos/Nature_2.jpg", "c": "pos"}, {"p": "pos/Parasailing_1.jpg", "c": "pos"}, {"p": "pos/Rainbow_1.jpg", "c": "pos"}, {"p": "pos/Rainbow_2.jpg", "c": "pos"}, {"p": "pos/Sunflower_1.jpg", "c": "pos"}, {"p": "pos/Sunset_1.jpg", "c": "pos"}, {"p": "pos/Sunset_2.jpg", "c": "pos"}, {"p": "pos/Sunset_3.jpg", "c": "pos"}, {"p": "pos/Sunset_4.jpg", "c": "pos"}, {"p": "pos/Sunset_5.jpg", "c": "pos"}, {"p": "pos/Sunset_6.jpg", "c": "pos"}];
+
+const V_LABELS = ["非常不愉快","不愉快","稍不愉快","中性","稍愉快","愉快","非常愉快"];
+const A_LABELS = ["非常平静","平静","稍平静","中等","稍激动","激动","非常激动"];
+
+let state = { pid:"", sex:"", age:"", order:[], cur:0, data:[], broken:false };
+
+function show(id){
+  ["screen-intro","screen-info","screen-rating","screen-done"].forEach(s =>
+    document.getElementById(s).classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+function makeScale(id, labels, key){
+  const wrap = document.getElementById(id);
+  wrap.innerHTML = "";
+  labels.forEach((lab, idx)=>{
+    const v = idx+1;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "scale-btn";
+    b.innerHTML = '<span class="num">'+v+'</span><span class="lab">'+lab+'</span>';
+    b.onclick = ()=>{
+      wrap.querySelectorAll(".scale-btn").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+      state[key] = v;
+      checkNext();
+    };
+    wrap.appendChild(b);
+  });
+}
+
+function checkNext(){
+  document.getElementById("next").disabled = !(state.valence && state.arousal);
+}
+
+function start(){
+  const pid = document.getElementById("pid").value.trim();
+  const sexEl = document.querySelector('input[name=sex]:checked');
+  const age = document.getElementById("age").value.trim();
+  if(!pid){ alert("请填写编号"); return; }
+  if(!sexEl){ alert("请选择性别"); return; }
+  if(!age){ alert("请填写年龄"); return; }
+  state.pid = pid; state.sex = sexEl.value; state.age = age;
+  state.order = shuffle(IMAGES.slice());
+  state.cur = 0; state.data = []; state.broken = false;
+  makeScale("valence-scale", V_LABELS, "valence");
+  makeScale("arousal-scale", A_LABELS, "arousal");
+  show("screen-rating");
+  render();
+}
+
+function render(){
+  const im = state.order[state.cur];
+  state.valence = null; state.arousal = null;
+  document.getElementById("valence-scale").querySelectorAll(".scale-btn").forEach(x=>x.classList.remove("sel"));
+  document.getElementById("arousal-scale").querySelectorAll(".scale-btn").forEach(x=>x.classList.remove("sel"));
+  checkNext();
+  document.getElementById("img").src = im.p;
+  document.getElementById("progresstext").textContent =
+    "第 " + (state.cur+1) + " / " + state.order.length + " 张";
+  document.getElementById("progressfill").style.width =
+    Math.round(state.cur / state.order.length * 100) + "%";
+}
+
+function nextTrial(){
+  const im = state.order[state.cur];
+  state.data.push({ order: state.cur+1, image: im.p, valence: state.valence, arousal: state.arousal });
+  state.cur++;
+  if(state.cur >= state.order.length){ finish(); return; }
+  if(state.cur === Math.floor(state.order.length/2) && !state.broken){
+    state.broken = true;
+    document.getElementById("overlay").style.display = "flex";
+    return;
+  }
+  render();
+}
+
+function closeBreak(){
+  document.getElementById("overlay").style.display = "none";
+  render();
+}
+
+function finish(){
+  let csv = "participant,sex,age,order,image,valence,arousal\n";
+  state.data.forEach(d=>{
+    csv += [state.pid, state.sex, state.age, d.order, d.image, d.valence, d.arousal].join(",") + "\n";
+  });
+  const blob = new Blob(["﻿"+csv], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  const stamp = d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  a.href = url;
+  a.download = state.pid + "_rating_" + stamp + ".csv";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  document.getElementById("done-note").textContent =
+    "共完成 " + state.data.length + " 张图片的评定。如未自动下载，请检查浏览器是否允许下载。";
+  show("screen-done");
+}
+</script>
+</body>
+</html>
