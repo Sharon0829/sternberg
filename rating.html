@@ -113,8 +113,19 @@
   <div class="screen hidden" id="screen-done">
     <h1>感谢参与！</h1>
     <div class="card">
-      <p>评定已完成，你的结果文件将自动下载（文件名以你的编号开头）。</p>
-      <p>请把下载到的 <b>CSV 文件</b>发回给实验主试。</p>
+      <p>评定已完成。请<b>把结果发回给实验主试</b>：</p>
+
+      <button class="btn" onclick="copyResult()">📋 一键复制结果（推荐）</button>
+      <p class="note" id="copy-status"></p>
+      <p style="margin-top:10px;font-size:14px;color:#555;">复制成功后：打开<b>微信</b> → 长按输入框 → 粘贴，发给主试即可。</p>
+
+      <hr>
+
+      <p style="margin-bottom:6px;">如果一键复制没反应，请长按下面框里的文字 → 全选 → 复制，再回微信粘贴发送：</p>
+      <textarea id="result-box" readonly rows="8" style="width:100%;box-sizing:border-box;font-size:12px;font-family:monospace;"></textarea>
+
+      <hr>
+
       <p class="note" id="done-note"></p>
     </div>
   </div>
@@ -220,6 +231,50 @@ function closeBreak(){
   render();
 }
 
+function buildResultText(){
+  let t = "【情绪图片评定结果】\n";
+  t += "编号: " + state.pid + "\n";
+  t += "性别: " + state.sex + "\n";
+  t += "年龄: " + state.age + "\n";
+  t += "order|image|valence|arousal\n";
+  state.data.forEach(d=>{
+    t += [d.order, d.image, d.valence, d.arousal].join("|") + "\n";
+  });
+  return t;
+}
+
+function fallbackCopy(text, cb){
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly","");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+  document.body.removeChild(ta);
+  cb(ok);
+}
+
+function copyResult(){
+  const text = buildResultText();
+  const status = document.getElementById("copy-status");
+  const onDone = (ok)=>{
+    status.textContent = ok
+      ? "✅ 已复制！现在打开微信，把内容粘贴发给主试即可。"
+      : "复制没成功：请长按下方框里的文字 → 全选 → 复制，再回微信粘贴。";
+    status.style.color = ok ? "#1a7f37" : "#b00020";
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>onDone(true)).catch(()=>fallbackCopy(text, onDone));
+  } else {
+    fallbackCopy(text, onDone);
+  }
+}
+
 function finish(){
   let csv = "participant,sex,age,order,image,valence,arousal\n";
   state.data.forEach(d=>{
@@ -237,7 +292,9 @@ function finish(){
   a.remove();
   URL.revokeObjectURL(url);
   document.getElementById("done-note").textContent =
-    "共完成 " + state.data.length + " 张图片的评定。如未自动下载，请检查浏览器是否允许下载。";
+    "共完成 " + state.data.length + " 张图片的评定。你的结果也已自动下载成 CSV 文件，作为备份。";
+  document.getElementById("result-box").value = buildResultText();
+  document.getElementById("copy-status").textContent = "";
   show("screen-done");
 }
 </script>
