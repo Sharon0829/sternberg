@@ -1127,7 +1127,7 @@ function trialRoutineBegin(snapshot) {
     // keep track of whether this Routine was forcibly ended
     routineForceEnded = false;
     trialClock.reset(routineTimer.getTime());
-    routineTimer.add(6.000000);
+    routineTimer.add(0.5 + Number(load) * 0.5 + 1.5 + 2.5);
     trialMaxDurationReached = false;
     // update component parameters for each repeat
     memSetStim.setText(memSet);
@@ -1161,6 +1161,10 @@ function trialRoutineEachFrame() {
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
     // update/draw components on each frame
     
+    const encDur = Number(load) * 0.5;
+    const imgStart = 0.5 + encDur;
+    const probeStart = imgStart + 1.5;
+
     // *fixation* updates
     if (t >= 0 && fixation.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
@@ -1200,7 +1204,7 @@ function trialRoutineEachFrame() {
     if (memSetStim.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = 0.5 + 1.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = imgStart - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (memSetStim.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       memSetStim.tStop = t;  // not accounting for scr refresh
@@ -1212,7 +1216,7 @@ function trialRoutineEachFrame() {
     
     
     // *img* updates
-    if (t >= 2.0 && img.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= imgStart && img.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       img.tStart = t;  // (not accounting for frame time here)
       img.frameNStart = frameN;  // exact frame index
@@ -1225,7 +1229,7 @@ function trialRoutineEachFrame() {
     if (img.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = 2.0 + 1.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = probeStart - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (img.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       img.tStop = t;  // not accounting for scr refresh
@@ -1237,7 +1241,7 @@ function trialRoutineEachFrame() {
     
     
     // *probeStim* updates
-    if (t >= 3.5 && probeStim.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= probeStart && probeStim.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       probeStim.tStart = t;  // (not accounting for frame time here)
       probeStim.frameNStart = frameN;  // exact frame index
@@ -1250,7 +1254,7 @@ function trialRoutineEachFrame() {
     if (probeStim.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = 3.5 + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (probeStim.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       probeStim.tStop = t;  // not accounting for scr refresh
@@ -1262,7 +1266,7 @@ function trialRoutineEachFrame() {
     
     
     // *key_resp* updates
-    if (t >= 3.5 && key_resp.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= probeStart && key_resp.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       key_resp.tStart = t;  // (not accounting for frame time here)
       key_resp.frameNStart = frameN;  // exact frame index
@@ -1272,14 +1276,14 @@ function trialRoutineEachFrame() {
       psychoJS.window.callOnFlip(function() { key_resp.start(); }); // start on screen flip
       psychoJS.window.callOnFlip(function() { key_resp.clearEvents(); });
     }
-    frameRemains = 3.5 + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (key_resp.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       key_resp.tStop = t;  // not accounting for scr refresh
       key_resp.frameNStop = frameN;  // exact frame index
       // update status
       key_resp.status = PsychoJS.Status.FINISHED;
-      frameRemains = 3.5 + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+      frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
       if (key_resp.status === PsychoJS.Status.STARTED && t >= frameRemains) {
         // keep track of stop time/frame for later
         key_resp.tStop = t;  // not accounting for scr refresh
