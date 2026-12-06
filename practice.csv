@@ -1,13 +1,13 @@
 cond,condCN,load,memSet,probe,corrAns,image
-none,无图片,6,H Z J X G C,N,j,blank.png
-neg,负性,4,M K F C,C,f,neg/Fire_6.jpg
-none,无图片,8,P W R K C Q X L,X,f,blank.png
-neu,中性,8,W Q H P Y Z D K,B,j,neu/Snow_5.jpg
-none,无图片,6,L X C G F D,T,j,blank.png
-neu,中性,6,M Q T X L D,D,f,neu/Snow_5.jpg
-neg,负性,6,W T X K Y M,C,j,neg/Fire_6.jpg
-neg,负性,8,R D M T J F B W,M,f,neg/Fire_6.jpg
-neu,中性,4,Z M D T,G,j,neu/Snow_5.jpg
-none,无图片,4,L S Y Z,S,f,blank.png
-neu,中性,6,Q C V X G F,X,f,neu/Snow_5.jpg
-neg,负性,6,X W T G C P,B,j,neg/Fire_6.jpg
+neg,负性,4,L Q G R,Q,f,neg/Car_crash_1.jpg
+neu,中性,4,B N K Z,P,j,neu/Bar_1.jpg
+none,无图片,6,X N P B Z G,R,j,blank.png
+neu,中性,6,C T V P K H,C,f,neu/Bar_1.jpg
+none,无图片,8,J T W M H Y B C,J,f,blank.png
+neg,负性,6,K Y Z B V T,C,j,neg/Car_crash_1.jpg
+neg,负性,8,P T W Y Z N J G,W,f,neg/Car_crash_1.jpg
+none,无图片,6,C B G X F P,H,j,blank.png
+neg,负性,6,Z V K W B Q,T,j,neg/Car_crash_1.jpg
+none,无图片,4,Q P H X,P,f,blank.png
+neu,中性,6,N Y J G Z H,J,f,neu/Bar_1.jpg
+neu,中性,8,K Z L W C Y M R,X,j,neu/Bar_1.jpg

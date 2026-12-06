@@ -1,82 +1,82 @@
 cond,condCN,load,memSet,probe,corrAns,image
-neg,负性,6,N D S P Y J,B,j,neg/Destruction_7.jpg
-neu,中性,8,T L N M X G W R,G,f,neu/Skijump_2.jpg
-neu,中性,6,L W X C H N,B,j,neu/Cold_5.jpg
-neu,中性,6,W C V Y D Z,V,f,neu/Neutral_pose_2.jpg
-neu,中性,8,Q S D X Z L P H,S,f,neu/Street_2.jpg
-none,无图片,6,S J Z M D R,T,j,blank.png
-none,无图片,8,C W R K N Y J P,L,j,blank.png
-neu,中性,4,L W M K,M,f,neu/Solar_panel_1.jpg
-none,无图片,4,S V P D,G,j,blank.png
-none,无图片,6,B M R Q D K,M,f,blank.png
-neg,负性,4,C M Q R,C,f,neg/Jail_3.jpg
-none,无图片,4,N K B L,N,f,blank.png
-neu,中性,4,F X W Q,S,j,neu/Thunderstorm_5.jpg
-none,无图片,6,W Z V R F B,V,f,blank.png
-none,无图片,4,L J F N,F,f,blank.png
-neu,中性,8,T N C X F S B W,W,f,neu/House_1.jpg
-neu,中性,8,K L D Z M B R S,W,j,neu/Sailing_3.jpg
-none,无图片,8,L D X P F C Y V,Z,j,blank.png
-neu,中性,8,Z M H L D P G C,Q,j,neu/Celebration_2.jpg
-neu,中性,4,R V T C,C,f,neu/Building_2.jpg
-neg,负性,6,W V G Q K L,F,j,neg/Fire_7.jpg
-neu,中性,4,C V K X,D,j,neu/Skijump_1.jpg
-neg,负性,6,W Q K X S P,K,f,neg/Tornado_3.jpg
-neg,负性,8,Y J S R Q B P F,F,f,neg/Destruction_10.jpg
-neg,负性,6,K M G V Z R,H,j,neg/Flood_1.jpg
-neu,中性,4,T P W L,N,j,neu/Rollercoaster_2.jpg
-neu,中性,4,G V J W,G,f,neu/Grass_3.jpg
-neg,负性,6,J N M B Z V,T,j,neg/Explosion_5.jpg
-neu,中性,6,J X T L C D,S,j,neu/Moon_1.jpg
-none,无图片,6,X J Z W H B,S,j,blank.png
-neu,中性,6,V L P Y Q D,J,j,neu/Street_3.jpg
-neu,中性,8,S P J G R Z V F,C,j,neu/Wedding_12.jpg
-neg,负性,8,G P M N S J L K,L,f,neg/Destruction_8.jpg
-none,无图片,8,W K G B R Z F L,N,j,blank.png
-neg,负性,4,K H N X,N,f,neg/Fire_5.jpg
-neg,负性,8,Y Q X F P V R K,S,j,neg/Fire_3.jpg
-none,无图片,4,K G T Y,W,j,blank.png
-none,无图片,6,D B M S P L,D,f,blank.png
-neg,负性,8,R S T H D B Q Y,J,j,neg/Destruction_3.jpg
-none,无图片,4,Q K S L,Q,f,blank.png
-neg,负性,4,J H T V,V,f,neg/Plane_crash_3.jpg
-neu,中性,6,W M B V R H,B,f,neu/Sailing_1.jpg
-neu,中性,6,W Z R B Y L,L,f,neu/Grass_5.jpg
-neg,负性,6,Y C S Z K W,C,f,neg/Garbage_dump_7.jpg
-none,无图片,4,V N D Q,D,f,blank.png
-none,无图片,4,L P K C,G,j,blank.png
-neg,负性,8,K V H W X N L J,K,f,neg/Pollution_1.jpg
-neg,负性,6,Q Z D W G P,G,f,neg/Fire_6.jpg
-none,无图片,6,D P W Z N Q,P,f,blank.png
-neu,中性,8,Z H C Q M K J N,D,j,neu/Memorial_1.jpg
-neg,负性,4,Q C X W,K,j,neg/Garbage_dump_4.jpg
-neg,负性,6,M Q H W T K,Y,j,neg/Fire_10.jpg
-none,无图片,6,D P L K T J,Q,j,blank.png
-neg,负性,8,T F M R D Y W P,Y,f,neg/Flood_2.jpg
-neg,负性,4,S T M Y,M,f,neg/Dirt_1.jpg
-none,无图片,8,V C Q D S M X R,J,j,blank.png
-neu,中性,4,D P S L,Y,j,neu/Snow_2.jpg
-neg,负性,4,S K J P,K,f,neg/Cemetery_4.jpg
-none,无图片,4,S M H Q,Z,j,blank.png
-neu,中性,6,Q S X K W M,R,j,neu/Lightning_3.jpg
-neg,负性,6,L Q C D J V,P,j,neg/Explosion_3.jpg
-none,无图片,6,Z Y G M N J,P,j,blank.png
-neg,负性,4,C Z M T,C,f,neg/War_5.jpg
-neg,负性,4,W P G J,Z,j,neg/Garbage_dump_8.jpg
-none,无图片,4,H Y Q R,R,f,blank.png
-none,无图片,8,C T X H P W G Q,Q,f,blank.png
-neu,中性,6,H P Z G T X,H,f,neu/Bar_1.jpg
-none,无图片,6,X V H Q Z G,G,f,blank.png
-neg,负性,8,S K Q H W R J B,H,f,neg/Garbage_dump_5.jpg
-neg,负性,8,H M X D G N C F,P,j,neg/Garbage_dump_1.jpg
-none,无图片,8,G L F B N R Z Y,F,f,blank.png
-neg,负性,4,V S W L,F,j,neg/Tornado_4.jpg
-none,无图片,8,B K C T P Q S D,H,j,blank.png
-neu,中性,6,J X G Q D M,F,j,neu/Parasailing_4.jpg
-neu,中性,4,P G M C,R,j,neu/Parasailing_3.jpg
-none,无图片,8,D W Y G L Z X C,W,f,blank.png
-neg,负性,8,M C L K Z H Q W,T,j,neg/Explosion_6.jpg
-neu,中性,8,D K Q Z F V H S,L,j,neu/Snow_1.jpg
-neu,中性,8,S B Y N F R P D,Q,j,neu/Lightning_1.jpg
-none,无图片,8,Z B N Y Q M C F,S,j,blank.png
-neu,中性,4,F R N T,G,j,neu/Grass_6.jpg
+none,无图片,6,M B V R H F,Z,j,blank.png
+neg,负性,6,W C H R X Y,H,f,neg/Fire_7.jpg
+none,无图片,4,S N R G,W,j,blank.png
+none,无图片,4,C X T H,Z,j,blank.png
+neg,负性,6,J F N H S L,W,j,neg/Fire_6.jpg
+none,无图片,8,C Z F S B X W R,X,f,blank.png
+neu,中性,8,S J V T P W C K,S,f,neu/Street_3.jpg
+neg,负性,6,F M P K W G,Q,j,neg/Garbage_dump_6.jpg
+neu,中性,4,V W F N,L,j,neu/Cold_5.jpg
+neg,负性,8,D Y N Q B M J S,Q,f,neg/Thunderstorm_9.jpg
+neu,中性,6,V M K N W X,G,j,neu/Grass_4.jpg
+neu,中性,4,X N J H,Y,j,neu/Galaxy_5.jpg
+neg,负性,8,L R M T D P G F,Y,j,neg/Soldiers_10.jpg
+neu,中性,4,M Z T K,K,f,neu/Building_2.jpg
+none,无图片,8,F N P M G Q T R,Z,j,blank.png
+none,无图片,6,X K Y M D C,F,j,blank.png
+none,无图片,6,B H D T R N,S,j,blank.png
+none,无图片,8,T G X L R Q K C,T,f,blank.png
+neu,中性,8,N F H K V X L D,L,f,neu/Soldiers_4.jpg
+neu,中性,8,T H D B K M W G,L,j,neu/Skydiving_1.jpg
+neg,负性,8,N M T K Z Q G R,Y,j,neg/Thunderstorm_6.jpg
+neg,负性,8,W V R F B D H L,W,f,neg/Jail_2.jpg
+none,无图片,6,F T N J P X,J,f,blank.png
+neu,中性,4,Z J X R,J,f,neu/Galaxy_6.jpg
+none,无图片,8,Z M H L D P G C,L,f,blank.png
+neu,中性,8,H R Q B J S M V,S,f,neu/Wedding_12.jpg
+none,无图片,4,T V Q N,H,j,blank.png
+none,无图片,6,B J V S P C,R,j,blank.png
+neu,中性,6,W V G Q K L,F,j,neu/House_1.jpg
+none,无图片,4,Z B T L,M,j,blank.png
+neg,负性,6,C V K X Z F,C,f,neg/Garbage_dump_3.jpg
+none,无图片,4,V S G Z,G,f,blank.png
+neu,中性,6,Z Q V N R X,D,j,neu/Grass_5.jpg
+neg,负性,8,N B L S T K H X,B,f,neg/Tornado_1.jpg
+neg,负性,6,Q T H M C B,T,f,neg/Fire_11.jpg
+none,无图片,6,P L Q D Z X,M,j,blank.png
+neg,负性,6,F H G T N K,B,j,neg/Garbage_dump_4.jpg
+none,无图片,6,W C V Y D Z,C,f,blank.png
+neu,中性,4,Q M S D,D,f,neu/Dock_1.jpg
+none,无图片,8,H S Y B R J P D,P,f,blank.png
+neu,中性,6,T C M R H G,H,f,neu/Parachuting_1.jpg
+none,无图片,8,P H C Q M K J N,N,f,blank.png
+neg,负性,4,F B H T,Z,j,neg/Destruction_6.jpg
+neg,负性,8,J S M D R T W N,H,j,neg/Tornado_4.jpg
+neu,中性,6,C Q S K J Z,F,j,neu/Path_1.jpg
+neg,负性,4,Y R L C,C,f,neg/Destruction_8.jpg
+neu,中性,4,H Y N C,H,f,neu/Galaxy_1.jpg
+neg,负性,4,B P W Y,V,j,neg/Destruction_7.jpg
+neu,中性,6,M Q H W T K,Y,j,neu/Rollercoaster_2.jpg
+none,无图片,4,Q Y M N,N,f,blank.png
+neu,中性,8,Y G X Q R H K N,S,j,neu/Sunset_6.jpg
+none,无图片,8,F X Q P R N Y D,H,j,blank.png
+neg,负性,8,N P F D B M K H,H,f,neg/War_8.jpg
+none,无图片,8,M N W G T Y S V,M,f,blank.png
+none,无图片,8,D F B J T Z V M,K,j,blank.png
+neu,中性,4,S F L Z,M,j,neu/Grass_1.jpg
+none,无图片,4,C G N T,G,f,blank.png
+neg,负性,6,W L G F K V,V,f,neg/Fire_3.jpg
+none,无图片,4,Q P N W,P,f,blank.png
+neg,负性,4,F G D S,L,j,neg/Destruction_10.jpg
+neg,负性,4,Q W F L,N,j,neg/Destruction_4.jpg
+neg,负性,6,M N Z C D K,C,f,neg/Explosion_6.jpg
+neu,中性,8,W P Z C S J T X,V,j,neu/Street_4.jpg
+neg,负性,8,D Z L G Q W P J,Q,f,neg/Jail_3.jpg
+neg,负性,4,W Z M X,H,j,neg/Destruction_2.jpg
+none,无图片,4,G N Y H,G,f,blank.png
+neu,中性,8,T V N Q W F H S,N,f,neu/Snow_3.jpg
+neu,中性,4,C H S R,Y,j,neu/Galaxy_3.jpg
+none,无图片,6,R C X K G B,R,f,blank.png
+neg,负性,8,N Y Q Z S W J R,T,j,neg/Jail_1.jpg
+neg,负性,6,L Q K S Z N,G,j,neg/Fire_10.jpg
+neu,中性,6,J D F C S W,K,j,neu/Grass_7.jpg
+neu,中性,8,N W R S K Q Z D,N,f,neu/Skijump_1.jpg
+neg,负性,4,Z P Y Q,P,f,neg/Explosion_1.jpg
+neu,中性,6,J F C R B K,J,f,neu/Performance_2.jpg
+neg,负性,4,X G V P,V,f,neg/Explosion_3.jpg
+neu,中性,6,B Z M S R Q,M,f,neu/Sailing_1.jpg
+none,无图片,6,J N K Q X T,N,f,blank.png
+neu,中性,4,J W L G,W,f,neu/Beach_8.jpg
+neg,负性,4,C G D K,K,f,neg/Destruction_5.jpg
+neu,中性,8,W M H S T F Y C,K,j,neu/Sky_1.jpg
