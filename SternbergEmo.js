@@ -237,7 +237,48 @@ psychoJS.start({
     {'name': 'neu/Wedding_12.jpg', 'path': 'neu/Wedding_12.jpg'},
     {'name': 'blank.png', 'path': 'blank.png'},
     {'name': 'default.png', 'path': 'default.png'},
-  ], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
+  ]
+});
+
+psychoJS.experimentLogger.setLevel(core.Logger.ServerLevel.EXP);
+
+async function updateInfo() {
+  currentLoop = psychoJS.experiment;  // right now there are no loops
+  expInfo['date'] = util.MonotonicClock.getDateStr();  // add a simple timestamp
+  expInfo['expName'] = expName;
+  expInfo['psychopyVersion'] = '2026.2.3';
+  expInfo['OS'] = window.navigator.platform;
+
+
+  // store frame rate of monitor if we can measure it successfully
+  expInfo['frameRate'] = psychoJS.window.getActualFrameRate();
+  if (typeof expInfo['frameRate'] !== 'undefined')
+    frameDur = 1.0 / Math.round(expInfo['frameRate']);
+  else
+    frameDur = 1.0 / 60.0; // couldn't get a reliable measure so guess
+
+  // add info from the URL:
+  util.addInfoFromUrl(expInfo);
+  
+
+  
+  psychoJS.experiment.dataFileName = (("." + "/") + `data/${expInfo["participant"]}_${expName}_${expInfo["date"]}`);
+  psychoJS.experiment.field_separator = '\t';
+
+
+  return Scheduler.Event.NEXT;
+}
+
+async function experimentInit() {
+  // Initialize components for Routine "consent"
+  consentClock = new util.Clock();
+  consent_text = new visual.TextStim({
+    win: psychoJS.window,
+    name: 'consent_text',
+    text: '欢迎参加本实验。\n\n本实验是关于情绪与记忆的一项研究。\n您将看到一系列字母和图片，\n并根据屏幕提示进行按键反应。\n实验全程约 20 分钟。\n\n您的数据仅用于学术研究，将严格保密。\n参与完全自愿，您可以在任何时候退出。\n\n如您同意参加，请按 空格键 继续。',
+    font: 'Songti SC',
+    units: undefined, 
+    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: 1.0,
     depth: 0.0 
