@@ -122,7 +122,7 @@ dialogCancelScheduler.add(quitPsychoJS, 'Thank you for your patience.', false);
 psychoJS.start({
   expName: expName,
   expInfo: expInfo,
-  resources: [
+    resources: [
     // resources:
     {'name': 'practice.csv', 'path': 'practice.csv'},
     {'name': 'formal_a.csv', 'path': 'formal_a.csv'},
@@ -164,45 +164,60 @@ psychoJS.start({
     {'name': 'neg/Garbage_dump_5.jpg', 'path': 'neg/Garbage_dump_5.jpg'},
     {'name': 'neg/Garbage_dump_6.jpg', 'path': 'neg/Garbage_dump_6.jpg'},
     {'name': 'neg/Garbage_dump_8.jpg', 'path': 'neg/Garbage_dump_8.jpg'},
+    {'name': 'neg/Hallway_1.jpg', 'path': 'neg/Hallway_1.jpg'},
     {'name': 'neg/Jail_1.jpg', 'path': 'neg/Jail_1.jpg'},
     {'name': 'neg/Jail_2.jpg', 'path': 'neg/Jail_2.jpg'},
+    {'name': 'neg/Jail_3.jpg', 'path': 'neg/Jail_3.jpg'},
     {'name': 'neg/Jail_4.jpg', 'path': 'neg/Jail_4.jpg'},
     {'name': 'neg/Plane_crash_3.jpg', 'path': 'neg/Plane_crash_3.jpg'},
     {'name': 'neg/Pollution_1.jpg', 'path': 'neg/Pollution_1.jpg'},
     {'name': 'neg/Soldiers_10.jpg', 'path': 'neg/Soldiers_10.jpg'},
+    {'name': 'neg/Thunderstorm_5.jpg', 'path': 'neg/Thunderstorm_5.jpg'},
+    {'name': 'neg/Thunderstorm_6.jpg', 'path': 'neg/Thunderstorm_6.jpg'},
+    {'name': 'neg/Thunderstorm_9.jpg', 'path': 'neg/Thunderstorm_9.jpg'},
     {'name': 'neg/Tornado_1.jpg', 'path': 'neg/Tornado_1.jpg'},
+    {'name': 'neg/Tornado_4.jpg', 'path': 'neg/Tornado_4.jpg'},
     {'name': 'neg/Volcano_2.jpg', 'path': 'neg/Volcano_2.jpg'},
     {'name': 'neg/War_2.jpg', 'path': 'neg/War_2.jpg'},
     {'name': 'neg/War_5.jpg', 'path': 'neg/War_5.jpg'},
     {'name': 'neg/War_8.jpg', 'path': 'neg/War_8.jpg'},
     {'name': 'neu/Bar_1.jpg', 'path': 'neu/Bar_1.jpg'},
     {'name': 'neu/Bar_2.jpg', 'path': 'neu/Bar_2.jpg'},
-    {'name': 'neu/Waterfall_1.jpg', 'path': 'neu/Waterfall_1.jpg'},
+    {'name': 'neu/Beach_3.jpg', 'path': 'neu/Beach_3.jpg'},
+    {'name': 'neu/Beach_8.jpg', 'path': 'neu/Beach_8.jpg'},
     {'name': 'neu/Building_1.jpg', 'path': 'neu/Building_1.jpg'},
     {'name': 'neu/Building_2.jpg', 'path': 'neu/Building_2.jpg'},
     {'name': 'neu/Camping_10.jpg', 'path': 'neu/Camping_10.jpg'},
     {'name': 'neu/Celebration_2.jpg', 'path': 'neu/Celebration_2.jpg'},
     {'name': 'neu/Cold_5.jpg', 'path': 'neu/Cold_5.jpg'},
+    {'name': 'neu/Dock_1.jpg', 'path': 'neu/Dock_1.jpg'},
+    {'name': 'neu/Galaxy_1.jpg', 'path': 'neu/Galaxy_1.jpg'},
+    {'name': 'neu/Galaxy_3.jpg', 'path': 'neu/Galaxy_3.jpg'},
+    {'name': 'neu/Galaxy_4.jpg', 'path': 'neu/Galaxy_4.jpg'},
+    {'name': 'neu/Galaxy_5.jpg', 'path': 'neu/Galaxy_5.jpg'},
+    {'name': 'neu/Galaxy_6.jpg', 'path': 'neu/Galaxy_6.jpg'},
     {'name': 'neu/Grass_1.jpg', 'path': 'neu/Grass_1.jpg'},
     {'name': 'neu/Grass_2.jpg', 'path': 'neu/Grass_2.jpg'},
     {'name': 'neu/Grass_3.jpg', 'path': 'neu/Grass_3.jpg'},
     {'name': 'neu/Grass_4.jpg', 'path': 'neu/Grass_4.jpg'},
     {'name': 'neu/Grass_5.jpg', 'path': 'neu/Grass_5.jpg'},
-    {'name': 'neu/Grass_6.jpg', 'path': 'neu/Grass_6.jpg'},
     {'name': 'neu/Grass_7.jpg', 'path': 'neu/Grass_7.jpg'},
     {'name': 'neu/House_1.jpg', 'path': 'neu/House_1.jpg'},
-    {'name': 'neu/Lightning_1.jpg', 'path': 'neu/Lightning_1.jpg'},
-    {'name': 'neu/Lightning_3.jpg', 'path': 'neu/Lightning_3.jpg'},
-    {'name': 'neu/Memorial_1.jpg', 'path': 'neu/Memorial_1.jpg'},
+    {'name': 'neu/Lake_11.jpg', 'path': 'neu/Lake_11.jpg'},
+    {'name': 'neu/Lake_4.jpg', 'path': 'neu/Lake_4.jpg'},
     {'name': 'neu/Moon_1.jpg', 'path': 'neu/Moon_1.jpg'},
+    {'name': 'neu/Nature_2.jpg', 'path': 'neu/Nature_2.jpg'},
     {'name': 'neu/Neutral_pose_2.jpg', 'path': 'neu/Neutral_pose_2.jpg'},
     {'name': 'neu/Parachuting_1.jpg', 'path': 'neu/Parachuting_1.jpg'},
     {'name': 'neu/Parasailing_3.jpg', 'path': 'neu/Parasailing_3.jpg'},
+    {'name': 'neu/Parasailing_4.jpg', 'path': 'neu/Parasailing_4.jpg'},
     {'name': 'neu/Path_1.jpg', 'path': 'neu/Path_1.jpg'},
     {'name': 'neu/Performance_2.jpg', 'path': 'neu/Performance_2.jpg'},
     {'name': 'neu/Road_1.jpg', 'path': 'neu/Road_1.jpg'},
+    {'name': 'neu/Rollercoaster_2.jpg', 'path': 'neu/Rollercoaster_2.jpg'},
     {'name': 'neu/Rollercoaster_3.jpg', 'path': 'neu/Rollercoaster_3.jpg'},
     {'name': 'neu/Sailing_1.jpg', 'path': 'neu/Sailing_1.jpg'},
+    {'name': 'neu/Sailing_2.jpg', 'path': 'neu/Sailing_2.jpg'},
     {'name': 'neu/Sailing_3.jpg', 'path': 'neu/Sailing_3.jpg'},
     {'name': 'neu/Skijump_1.jpg', 'path': 'neu/Skijump_1.jpg'},
     {'name': 'neu/Skijump_2.jpg', 'path': 'neu/Skijump_2.jpg'},
@@ -212,109 +227,17 @@ psychoJS.start({
     {'name': 'neu/Snow_2.jpg', 'path': 'neu/Snow_2.jpg'},
     {'name': 'neu/Snow_3.jpg', 'path': 'neu/Snow_3.jpg'},
     {'name': 'neu/Snow_5.jpg', 'path': 'neu/Snow_5.jpg'},
-    {'name': 'neu/Solar_panel_1.jpg', 'path': 'neu/Solar_panel_1.jpg'},
     {'name': 'neu/Soldiers_4.jpg', 'path': 'neu/Soldiers_4.jpg'},
     {'name': 'neu/Street_1.jpg', 'path': 'neu/Street_1.jpg'},
     {'name': 'neu/Street_2.jpg', 'path': 'neu/Street_2.jpg'},
     {'name': 'neu/Street_3.jpg', 'path': 'neu/Street_3.jpg'},
     {'name': 'neu/Street_4.jpg', 'path': 'neu/Street_4.jpg'},
-    {'name': 'neu/Thunderstorm_2.jpg', 'path': 'neu/Thunderstorm_2.jpg'},
-    {'name': 'neu/Thunderstorm_5.jpg', 'path': 'neu/Thunderstorm_5.jpg'},
-    {'name': 'neu/Thunderstorm_9.jpg', 'path': 'neu/Thunderstorm_9.jpg'},
+    {'name': 'neu/Sunset_6.jpg', 'path': 'neu/Sunset_6.jpg'},
     {'name': 'neu/Traffic_1.jpg', 'path': 'neu/Traffic_1.jpg'},
     {'name': 'neu/Wedding_12.jpg', 'path': 'neu/Wedding_12.jpg'},
-    {'name': 'pos/Beach_1.jpg', 'path': 'pos/Beach_1.jpg'},
-    {'name': 'pos/Beach_2.jpg', 'path': 'pos/Beach_2.jpg'},
-    {'name': 'pos/Beach_4.jpg', 'path': 'pos/Beach_4.jpg'},
-    {'name': 'pos/Beach_5.jpg', 'path': 'pos/Beach_5.jpg'},
-    {'name': 'pos/Beach_6.jpg', 'path': 'pos/Beach_6.jpg'},
-    {'name': 'pos/Beach_7.jpg', 'path': 'pos/Beach_7.jpg'},
-    {'name': 'pos/Beach_8.jpg', 'path': 'pos/Beach_8.jpg'},
-    {'name': 'pos/Birthday_1.jpg', 'path': 'pos/Birthday_1.jpg'},
-    {'name': 'pos/Bridge_1.jpg', 'path': 'pos/Bridge_1.jpg'},
-    {'name': 'pos/Fireworks_1.jpg', 'path': 'pos/Fireworks_1.jpg'},
-    {'name': 'pos/Fireworks_2.jpg', 'path': 'pos/Fireworks_2.jpg'},
-    {'name': 'pos/Fireworks_3.jpg', 'path': 'pos/Fireworks_3.jpg'},
-    {'name': 'pos/Fireworks_4.jpg', 'path': 'pos/Fireworks_4.jpg'},
-    {'name': 'pos/Fireworks_5.jpg', 'path': 'pos/Fireworks_5.jpg'},
-    {'name': 'pos/Fireworks_6.jpg', 'path': 'pos/Fireworks_6.jpg'},
-    {'name': 'pos/Fireworks_7.jpg', 'path': 'pos/Fireworks_7.jpg'},
-    {'name': 'pos/Galaxy_1.jpg', 'path': 'pos/Galaxy_1.jpg'},
-    {'name': 'pos/Galaxy_2.jpg', 'path': 'pos/Galaxy_2.jpg'},
-    {'name': 'pos/Galaxy_5.jpg', 'path': 'pos/Galaxy_5.jpg'},
-    {'name': 'pos/Galaxy_7.jpg', 'path': 'pos/Galaxy_7.jpg'},
-    {'name': 'pos/Lake_1.jpg', 'path': 'pos/Lake_1.jpg'},
-    {'name': 'pos/Lake_10.jpg', 'path': 'pos/Lake_10.jpg'},
-    {'name': 'pos/Lake_11.jpg', 'path': 'pos/Lake_11.jpg'},
-    {'name': 'pos/Lake_12.jpg', 'path': 'pos/Lake_12.jpg'},
-    {'name': 'pos/Lake_13.jpg', 'path': 'pos/Lake_13.jpg'},
-    {'name': 'pos/Lake_14.jpg', 'path': 'pos/Lake_14.jpg'},
-    {'name': 'pos/Lake_15.jpg', 'path': 'pos/Lake_15.jpg'},
-    {'name': 'pos/Lake_16.jpg', 'path': 'pos/Lake_16.jpg'},
-    {'name': 'pos/Lake_17.jpg', 'path': 'pos/Lake_17.jpg'},
-    {'name': 'pos/Lake_2.jpg', 'path': 'pos/Lake_2.jpg'},
-    {'name': 'pos/Lake_3.jpg', 'path': 'pos/Lake_3.jpg'},
-    {'name': 'pos/Lake_4.jpg', 'path': 'pos/Lake_4.jpg'},
-    {'name': 'pos/Lake_5.jpg', 'path': 'pos/Lake_5.jpg'},
-    {'name': 'pos/Lake_7.jpg', 'path': 'pos/Lake_7.jpg'},
-    {'name': 'pos/Lake_8.jpg', 'path': 'pos/Lake_8.jpg'},
-    {'name': 'pos/Lake_9.jpg', 'path': 'pos/Lake_9.jpg'},
-    {'name': 'pos/Nature_1.jpg', 'path': 'pos/Nature_1.jpg'},
-    {'name': 'pos/Nature_2.jpg', 'path': 'pos/Nature_2.jpg'},
-    {'name': 'pos/Parasailing_1.jpg', 'path': 'pos/Parasailing_1.jpg'},
-    {'name': 'pos/Rainbow_1.jpg', 'path': 'pos/Rainbow_1.jpg'},
-    {'name': 'pos/Rainbow_2.jpg', 'path': 'pos/Rainbow_2.jpg'},
-    {'name': 'pos/Sunflower_1.jpg', 'path': 'pos/Sunflower_1.jpg'},
-    {'name': 'pos/Sunset_1.jpg', 'path': 'pos/Sunset_1.jpg'},
-    {'name': 'pos/Sunset_2.jpg', 'path': 'pos/Sunset_2.jpg'},
-    {'name': 'pos/Sunset_3.jpg', 'path': 'pos/Sunset_3.jpg'},
-    {'name': 'pos/Sunset_4.jpg', 'path': 'pos/Sunset_4.jpg'},
-    {'name': 'pos/Sunset_5.jpg', 'path': 'pos/Sunset_5.jpg'},
-    {'name': 'pos/Sunset_6.jpg', 'path': 'pos/Sunset_6.jpg'},
     {'name': 'blank.png', 'path': 'blank.png'},
     {'name': 'default.png', 'path': 'default.png'},
-  ]
-});
-
-psychoJS.experimentLogger.setLevel(core.Logger.ServerLevel.EXP);
-
-async function updateInfo() {
-  currentLoop = psychoJS.experiment;  // right now there are no loops
-  expInfo['date'] = util.MonotonicClock.getDateStr();  // add a simple timestamp
-  expInfo['expName'] = expName;
-  expInfo['psychopyVersion'] = '2026.2.3';
-  expInfo['OS'] = window.navigator.platform;
-
-
-  // store frame rate of monitor if we can measure it successfully
-  expInfo['frameRate'] = psychoJS.window.getActualFrameRate();
-  if (typeof expInfo['frameRate'] !== 'undefined')
-    frameDur = 1.0 / Math.round(expInfo['frameRate']);
-  else
-    frameDur = 1.0 / 60.0; // couldn't get a reliable measure so guess
-
-  // add info from the URL:
-  util.addInfoFromUrl(expInfo);
-  
-
-  
-  psychoJS.experiment.dataFileName = (("." + "/") + `data/${expInfo["participant"]}_${expName}_${expInfo["date"]}`);
-  psychoJS.experiment.field_separator = '\t';
-
-
-  return Scheduler.Event.NEXT;
-}
-
-async function experimentInit() {
-  // Initialize components for Routine "consent"
-  consentClock = new util.Clock();
-  consent_text = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'consent_text',
-    text: '欢迎参加本实验。\n\n本实验是关于情绪与记忆的一项研究。\n您将看到一系列字母和图片，\n并根据屏幕提示进行按键反应。\n实验全程约 20 分钟。\n\n您的数据仅用于学术研究，将严格保密。\n参与完全自愿，您可以在任何时候退出。\n\n如您同意参加，请按 空格键 继续。',
-    font: 'Songti SC',
-    units: undefined, 
-    pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
+  ], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
     languageStyle: 'LTR',
     color: new util.Color('white'),  opacity: 1.0,
     depth: 0.0 
