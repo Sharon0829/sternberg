@@ -76,9 +76,6 @@ flowScheduler.add(experimentInit);
 flowScheduler.add(consentRoutineBegin());
 flowScheduler.add(consentRoutineEachFrame());
 flowScheduler.add(consentRoutineEnd());
-flowScheduler.add(subjectRoutineBegin());
-flowScheduler.add(subjectRoutineEachFrame());
-flowScheduler.add(subjectRoutineEnd());
 flowScheduler.add(instructionsRoutineBegin());
 flowScheduler.add(instructionsRoutineEachFrame());
 flowScheduler.add(instructionsRoutineEnd());
@@ -307,7 +304,7 @@ async function experimentInit() {
   instr_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'instr_text',
-    text: '指导语：\n\n每一轮中，屏幕中央会先出现一个「+」注视点，\n随后出现一串大写字母（3 个或 6 个），\n请记住这串字母。\n\n之后会短暂出现一张图片，\n请忽略图片，继续在脑海中保持刚才的字母。\n\n接着会出现一个单独的探测字母。\n请判断：这个探测字母是否在刚才那串字母中出现过。\n\n出现过 → 按 F 键\n没出现过 → 按 J 键\n\n请尽快、并尽可能准确地作答。\n\n先进行几轮练习。按 空格键 开始。',
+    text: '指导语：\n\n每一轮中，屏幕中央会先出现一个「+」注视点，\n随后出现一串大写字母（4 个、6 个或 8 个），\n请记住这串字母。\n\n之后会短暂出现一张图片，\n请忽略图片，继续在脑海中保持刚才的字母。\n\n接着会出现一个单独的探测字母。\n请判断：这个探测字母是否在刚才那串字母中出现过。\n\n出现过 → 按 F 键\n没出现过 → 按 J 键\n\n请尽快、并尽可能准确地作答。\n\n先进行几轮练习。按 空格键 开始。',
     font: 'Songti SC',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
