@@ -1,13 +1,13 @@
 cond,condCN,load,memSet,probe,corrAns,image
-neg,负性,4,L Q G R,Q,f,neg/Car_crash_1.jpg
-neu,中性,4,B N K Z,P,j,neu/Bar_1.jpg
-none,无图片,6,X N P B Z G,R,j,blank.png
-neu,中性,6,C T V P K H,C,f,neu/Bar_1.jpg
-none,无图片,8,J T W M H Y B C,J,f,blank.png
-neg,负性,6,K Y Z B V T,C,j,neg/Car_crash_1.jpg
-neg,负性,8,P T W Y Z N J G,W,f,neg/Car_crash_1.jpg
-none,无图片,6,C B G X F P,H,j,blank.png
-neg,负性,6,Z V K W B Q,T,j,neg/Car_crash_1.jpg
-none,无图片,4,Q P H X,P,f,blank.png
-neu,中性,6,N Y J G Z H,J,f,neu/Bar_1.jpg
-neu,中性,8,K Z L W C Y M R,X,j,neu/Bar_1.jpg
+neu,中性,4,Z D G B,B,f,neu/Paperclips_2.jpg
+pos,正性,8,T H W K G Q Z S,G,f,pos/Dessert_7.jpg
+neg,负性,4,J Z R F,L,j,neg/Snake_3.jpg
+neu,中性,6,C D Y Z H L,Q,j,neu/Building_1.jpg
+pos,正性,4,X C D P,X,f,pos/Flowers_2.jpg
+neu,中性,4,B Q F W,C,j,neu/Bubble_1.jpg
+neg,负性,8,Z J N V D F W Q,Z,f,neg/Car_accident_4.jpg
+neg,负性,6,V P Z X S T,B,j,neg/Gun_10.jpg
+neu,中性,8,X K L R Q S N J,N,f,neu/Monkey_1.jpg
+pos,正性,6,M Y D Z S Q,K,j,pos/Bird_1.jpg
+pos,正性,4,M P B W,H,j,pos/Dessert_3.jpg
+neg,负性,4,Q F Z L,Z,f,neg/Animal_carcass_5.jpg
