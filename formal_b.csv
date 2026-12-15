@@ -1,4 +1,4 @@
-cond,condCN,load,memSet,probe,corrAns,image
+﻿cond,condCN,load,memSet,probe,corrAns,image
 neg,负性,6,K F S G X N,G,f,neg/Wolf_2.jpg
 neu,中性,4,V W B Q,Y,j,neu/Pigeon_2.jpg
 neg,负性,6,Y T M C K X,S,j,neg/Car_crash_2.jpg

@@ -1,4 +1,4 @@
-cond,condCN,load,memSet,probe,corrAns,image
+﻿cond,condCN,load,memSet,probe,corrAns,image
 neu,中性,4,Z D G B,B,f,neu/Paperclips_2.jpg
 pos,正性,8,T H W K G Q Z S,G,f,pos/Dessert_7.jpg
 neg,负性,4,J Z R F,L,j,neg/Snake_3.jpg

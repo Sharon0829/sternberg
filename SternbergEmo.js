@@ -1,4 +1,4 @@
-/********************* 
+﻿/********************* 
  * Sternbergemo *
  *********************/
 
@@ -18,32 +18,6 @@ let expInfo = {
     'session': '001',
 };
 let PILOTING = util.getUrlParameters().has('__pilotToken');
-
-// --- Variable declarations (added manually; the export omitted these, causing
-// "Can't find variable" ReferenceErrors in strict ES-module mode) ---
-let currentLoop, frameDur, practice_loop, formal_a_loop, formal_b_loop, level;
-let globalClock, routineTimer;
-let consentClock, consent_text, consent_key;
-let subjectClock, subject_text, subject_key;
-let instructionsClock, instr_text, instr_key;
-let trialClock, fixation, memSetStim, img, probeStim, key_resp;
-let feedbackClock, fb_text;
-let itiClock, iti_blank;
-let restClock, break_text;
-let endClock, end_text, end_key;
-let t, frameN, frameRemains, continueRoutine, routineForceEnded;
-let consentMaxDuration, consentMaxDurationReached, consentComponents, _consent_key_allKeys;
-let subjectMaxDuration, subjectMaxDurationReached, subjectComponents, _subject_key_allKeys;
-let instructionsMaxDuration, instructionsMaxDurationReached, instructionsComponents, _instr_key_allKeys;
-let trialMaxDuration, trialMaxDurationReached, trialComponents, _key_resp_allKeys;
-let feedbackMaxDuration, feedbackMaxDurationReached, feedbackComponents;
-let itiMaxDuration, itiMaxDurationReached, itiComponents;
-let restMaxDuration, restMaxDurationReached, restComponents;
-let endMaxDuration, endMaxDurationReached, endComponents, _end_key_allKeys;
-let catchFClock, catchF_text, catchF_key;
-let catchJClock, catchJ_text, catchJ_key;
-let catchFMaxDuration, catchFMaxDurationReached, catchFComponents, _catchF_key_allKeys;
-let catchJMaxDuration, catchJMaxDurationReached, catchJComponents, _catchJ_key_allKeys;
 
 // Start code blocks for 'Before Experiment'
 // init psychoJS:
@@ -76,6 +50,9 @@ flowScheduler.add(experimentInit);
 flowScheduler.add(consentRoutineBegin());
 flowScheduler.add(consentRoutineEachFrame());
 flowScheduler.add(consentRoutineEnd());
+flowScheduler.add(subjectRoutineBegin());
+flowScheduler.add(subjectRoutineEachFrame());
+flowScheduler.add(subjectRoutineEnd());
 flowScheduler.add(instructionsRoutineBegin());
 flowScheduler.add(instructionsRoutineEachFrame());
 flowScheduler.add(instructionsRoutineEnd());
@@ -92,9 +69,7 @@ flowScheduler.add(formal_a_loopLoopBegin(formal_a_loopLoopScheduler));
 flowScheduler.add(formal_a_loopLoopScheduler);
 flowScheduler.add(formal_a_loopLoopEnd);
 
-flowScheduler.add(catchFRoutineBegin());
-flowScheduler.add(catchFRoutineEachFrame());
-flowScheduler.add(catchFRoutineEnd());
+
 
 flowScheduler.add(restRoutineBegin());
 flowScheduler.add(restRoutineEachFrame());
@@ -104,9 +79,7 @@ flowScheduler.add(formal_b_loopLoopBegin(formal_b_loopLoopScheduler));
 flowScheduler.add(formal_b_loopLoopScheduler);
 flowScheduler.add(formal_b_loopLoopEnd);
 
-flowScheduler.add(catchJRoutineBegin());
-flowScheduler.add(catchJRoutineEachFrame());
-flowScheduler.add(catchJRoutineEnd());
+
 
 flowScheduler.add(endRoutineBegin());
 flowScheduler.add(endRoutineEachFrame());
@@ -361,7 +334,7 @@ async function experimentInit() {
   consent_text = new visual.TextStim({
     win: psychoJS.window,
     name: 'consent_text',
-    text: '欢迎参加本实验。\n\n本实验是关于情绪与记忆的一项研究。\n您将看到一系列字母和图片，\n并根据屏幕提示进行按键反应。\n实验全程约 20 分钟。\n\n您的数据仅用于学术研究，将严格保密。\n参与完全自愿，您可以在任何时候退出。\n\n如您同意参加，请按 空格键 继续。',
+    text: '欢迎参加本实验。\n\n本实验是关于情绪与记忆的一项研究。\n您将看到一系列字母和图片，\n并根据屏幕提示进行按键反应。\n实验全程约 50 分钟。\n\n您的数据仅用于学术研究，将严格保密。\n参与完全自愿，您可以在任何时候退出。\n\n如您同意参加，请按 空格键 继续。',
     font: 'Songti SC',
     units: undefined, 
     pos: [0, 0], draggable: false, height: 0.04,  wrapWidth: undefined, ori: 0.0,
@@ -514,39 +487,7 @@ async function experimentInit() {
   });
   
   end_key = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
-
-  // Initialize components for Routine "catchF" (attention check: press F)
-  catchFClock = new util.Clock();
-  catchF_text = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'catchF_text',
-    text: '这道题请按 F 键。',
-    font: 'Songti SC',
-    units: undefined,
-    pos: [0, 0], draggable: false, height: 0.06,  wrapWidth: undefined, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('white'),  opacity: 1.0,
-    depth: 0.0
-  });
-
-  catchF_key = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
-
-  // Initialize components for Routine "catchJ" (attention check: press J)
-  catchJClock = new util.Clock();
-  catchJ_text = new visual.TextStim({
-    win: psychoJS.window,
-    name: 'catchJ_text',
-    text: '这道题请按 J 键。',
-    font: 'Songti SC',
-    units: undefined,
-    pos: [0, 0], draggable: false, height: 0.06,  wrapWidth: undefined, ori: 0.0,
-    languageStyle: 'LTR',
-    color: new util.Color('white'),  opacity: 1.0,
-    depth: 0.0
-  });
-
-  catchJ_key = new core.Keyboard({psychoJS: psychoJS, clock: new util.Clock(), waitForStart: true});
-
+  
   // Create some handy timers
   globalClock = new util.Clock();  // to track the time since experiment started
   routineTimer = new util.CountdownTimer();  // to track time remaining of each (non-slip) routine
@@ -1176,12 +1117,15 @@ function trialRoutineBegin(snapshot) {
     continueRoutine = true; // until we're told otherwise
     // keep track of whether this Routine was forcibly ended
     routineForceEnded = false;
-    trialClock.reset(routineTimer.getTime());
-    routineTimer.add(0.5 + Number(load) * 0.5 + 1.5 + 2.5);
+    trialClock.reset();
+    routineTimer.reset();
     trialMaxDurationReached = false;
     // update component parameters for each repeat
+    memSetStim.setStopVal((load * 0.5));
     memSetStim.setText(memSet);
+    img.setStartVal((0.5 + (load * 0.5)));
     img.setImage(image);
+    probeStim.setStartVal((2.0 + (load * 0.5)));
     probeStim.setText(probe);
     key_resp.keys = undefined;
     key_resp.rt = undefined;
@@ -1211,10 +1155,6 @@ function trialRoutineEachFrame() {
     frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
     // update/draw components on each frame
     
-    const encDur = Number(load) * 0.5;
-    const imgStart = 0.5 + encDur;
-    const probeStart = imgStart + 1.5;
-
     // *fixation* updates
     if (t >= 0 && fixation.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
@@ -1254,7 +1194,7 @@ function trialRoutineEachFrame() {
     if (memSetStim.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = imgStart - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = 0.5 + (load * 0.5) - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (memSetStim.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       memSetStim.tStop = t;  // not accounting for scr refresh
@@ -1266,7 +1206,7 @@ function trialRoutineEachFrame() {
     
     
     // *img* updates
-    if (t >= imgStart && img.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= (0.5 + (load * 0.5)) && img.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       img.tStart = t;  // (not accounting for frame time here)
       img.frameNStart = frameN;  // exact frame index
@@ -1279,7 +1219,7 @@ function trialRoutineEachFrame() {
     if (img.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = probeStart - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = (0.5 + (load * 0.5)) + 1.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (img.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       img.tStop = t;  // not accounting for scr refresh
@@ -1291,7 +1231,7 @@ function trialRoutineEachFrame() {
     
     
     // *probeStim* updates
-    if (t >= probeStart && probeStim.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= (2.0 + (load * 0.5)) && probeStim.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       probeStim.tStart = t;  // (not accounting for frame time here)
       probeStim.frameNStart = frameN;  // exact frame index
@@ -1304,7 +1244,7 @@ function trialRoutineEachFrame() {
     if (probeStim.status === PsychoJS.Status.STARTED) {
     }
     
-    frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = (2.0 + (load * 0.5)) + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (probeStim.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       probeStim.tStop = t;  // not accounting for scr refresh
@@ -1316,7 +1256,7 @@ function trialRoutineEachFrame() {
     
     
     // *key_resp* updates
-    if (t >= probeStart && key_resp.status === PsychoJS.Status.NOT_STARTED) {
+    if (t >= (2.0 + (load * 0.5)) && key_resp.status === PsychoJS.Status.NOT_STARTED) {
       // keep track of start time/frame for later
       key_resp.tStart = t;  // (not accounting for frame time here)
       key_resp.frameNStart = frameN;  // exact frame index
@@ -1326,14 +1266,14 @@ function trialRoutineEachFrame() {
       psychoJS.window.callOnFlip(function() { key_resp.start(); }); // start on screen flip
       psychoJS.window.callOnFlip(function() { key_resp.clearEvents(); });
     }
-    frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+    frameRemains = (2.0 + (load * 0.5)) + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
     if (key_resp.status === PsychoJS.Status.STARTED && t >= frameRemains) {
       // keep track of stop time/frame for later
       key_resp.tStop = t;  // not accounting for scr refresh
       key_resp.frameNStop = frameN;  // exact frame index
       // update status
       key_resp.status = PsychoJS.Status.FINISHED;
-      frameRemains = probeStart + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
+      frameRemains = (2.0 + (load * 0.5)) + 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
       if (key_resp.status === PsychoJS.Status.STARTED && t >= frameRemains) {
         // keep track of stop time/frame for later
         key_resp.tStop = t;  // not accounting for scr refresh
@@ -1386,7 +1326,7 @@ function trialRoutineEachFrame() {
         }
       
       // refresh the screen if continuing
-      if (continueRoutine && routineTimer.getTime() > 0) {
+      if (continueRoutine) {
         return Scheduler.Event.FLIP_REPEAT;
       } else {
         return Scheduler.Event.NEXT;
@@ -1425,12 +1365,9 @@ function trialRoutineEachFrame() {
           }
       
       key_resp.stop();
-      if (routineForceEnded) {
-          routineTimer.reset();} else if (trialMaxDurationReached) {
-          trialClock.add(trialMaxDuration);
-      } else {
-          trialClock.add(6.000000);
-      }
+      // the Routine "trial" was not non-slip safe, so reset the non-slip timer
+      routineTimer.reset();
+      
       // Routines running outside a loop should always advance the datafile row
       if (currentLoop === psychoJS.experiment) {
         psychoJS.experiment.nextEntry(snapshot);
@@ -1453,7 +1390,7 @@ function trialRoutineEachFrame() {
       routineTimer.add(1.000000);
       feedbackMaxDurationReached = false;
       // update component parameters for each repeat
-      fb_text.setText((key_resp.corr ? '正确' : '错误'));
+      fb_text.setText(('正确' if key_resp.corr else '错误'));
       psychoJS.experiment.addData('feedback.started', globalClock.getTime());
       feedbackMaxDuration = null
       // keep track of which components have finished
@@ -1908,306 +1845,6 @@ function trialRoutineEachFrame() {
     }
   }
   
-function catchFRoutineBegin(snapshot) {
-  return async function () {
-    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
-
-    //--- Prepare to start Routine 'catchF' ---
-    t = 0;
-    frameN = -1;
-    continueRoutine = true; // until we're told otherwise
-    routineForceEnded = false;
-    catchFClock.reset();
-    routineTimer.reset();
-    catchFMaxDurationReached = false;
-    // update component parameters for each repeat
-    catchF_key.keys = undefined;
-    catchF_key.rt = undefined;
-    catchF_key.corr = undefined;
-    _catchF_key_allKeys = [];
-    psychoJS.experiment.addData('catchF.started', globalClock.getTime());
-    catchFMaxDuration = null;
-    // keep track of which components have finished
-    catchFComponents = [];
-    catchFComponents.push(catchF_text);
-    catchFComponents.push(catchF_key);
-
-    for (const thisComponent of catchFComponents)
-      if ('status' in thisComponent)
-        thisComponent.status = PsychoJS.Status.NOT_STARTED;
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function catchFRoutineEachFrame() {
-  return async function () {
-    //--- Loop for each frame of Routine 'catchF' ---
-    t = catchFClock.getTime();
-    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
-
-    // *catchF_text* updates
-    if (t >= 0 && catchF_text.status === PsychoJS.Status.NOT_STARTED) {
-      catchF_text.tStart = t;  // (not accounting for frame time here)
-      catchF_text.frameNStart = frameN;  // exact frame index
-      catchF_text.setAutoDraw(true);
-    }
-
-    if (catchF_text.status === PsychoJS.Status.STARTED) {
-    }
-    frameRemains = 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
-    if (catchF_text.status === PsychoJS.Status.STARTED && t >= frameRemains) {
-      catchF_text.tStop = t;  // not accounting for scr refresh
-      catchF_text.frameNStop = frameN;  // exact frame index
-      catchF_text.status = PsychoJS.Status.FINISHED;
-      catchF_text.setAutoDraw(false);
-    }
-
-    // *catchF_key* updates
-    if (t >= 0 && catchF_key.status === PsychoJS.Status.NOT_STARTED) {
-      catchF_key.tStart = t;  // (not accounting for frame time here)
-      catchF_key.frameNStart = frameN;  // exact frame index
-      psychoJS.window.callOnFlip(function() { catchF_key.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { catchF_key.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { catchF_key.clearEvents(); });
-    }
-
-    // if catchF_key is active this frame...
-    if (catchF_key.status === PsychoJS.Status.STARTED) {
-      let theseKeys = catchF_key.getKeys({
-        keyList: ['f', 'j'],
-        waitRelease: false
-      });
-      _catchF_key_allKeys = _catchF_key_allKeys.concat(theseKeys);
-      if (_catchF_key_allKeys.length > 0) {
-        catchF_key.keys = _catchF_key_allKeys[0].name;  // just the first key pressed
-        catchF_key.rt = _catchF_key_allKeys[0].rt;
-        catchF_key.duration = _catchF_key_allKeys[0].duration;
-        catchF_key.corr = (catchF_key.keys === 'f') ? 1 : 0;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    frameRemains = 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
-    if (catchF_key.status === PsychoJS.Status.STARTED && t >= frameRemains) {
-      catchF_key.tStop = t;  // not accounting for scr refresh
-      catchF_key.frameNStop = frameN;  // exact frame index
-      catchF_key.status = PsychoJS.Status.FINISHED;
-    }
-
-    // check for quit (typically the Esc key)
-    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
-      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
-    }
-
-    // check if the Routine should terminate
-    if (!continueRoutine) {  // a component has requested a forced-end of Routine
-      routineForceEnded = true;
-      return Scheduler.Event.NEXT;
-    }
-
-    continueRoutine = false;  // reverts to True if at least one component still running
-    for (const thisComponent of catchFComponents)
-      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
-        continueRoutine = true;
-        break;
-      }
-
-    // refresh the screen if continuing
-    if (continueRoutine) {
-      return Scheduler.Event.FLIP_REPEAT;
-    } else {
-      return Scheduler.Event.NEXT;
-    }
-  };
-}
-
-function catchFRoutineEnd(snapshot) {
-  return async function () {
-    //--- Ending Routine 'catchF' ---
-    for (const thisComponent of catchFComponents) {
-      if (typeof thisComponent.setAutoDraw === 'function') {
-        thisComponent.setAutoDraw(false);
-      }
-    }
-    psychoJS.experiment.addData('catchF.stopped', globalClock.getTime());
-    // was no response the correct answer?!
-    if (catchF_key.keys === undefined) {
-      catchF_key.corr = 0;  // failed to respond within the time limit
-    }
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(catchF_key.corr, level);
-    }
-    psychoJS.experiment.addData('catchF_key.keys', catchF_key.keys);
-    psychoJS.experiment.addData('catchF_key.corr', catchF_key.corr);
-    if (typeof catchF_key.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('catchF_key.rt', catchF_key.rt);
-        psychoJS.experiment.addData('catchF_key.duration', catchF_key.duration);
-        routineTimer.reset();
-        }
-
-    catchF_key.stop();
-    // the Routine "catchF" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset();
-
-    // Routines running outside a loop should always advance the datafile row
-    if (currentLoop === psychoJS.experiment) {
-      psychoJS.experiment.nextEntry(snapshot);
-    }
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function catchJRoutineBegin(snapshot) {
-  return async function () {
-    TrialHandler.fromSnapshot(snapshot); // ensure that .thisN vals are up to date
-
-    //--- Prepare to start Routine 'catchJ' ---
-    t = 0;
-    frameN = -1;
-    continueRoutine = true; // until we're told otherwise
-    routineForceEnded = false;
-    catchJClock.reset();
-    routineTimer.reset();
-    catchJMaxDurationReached = false;
-    // update component parameters for each repeat
-    catchJ_key.keys = undefined;
-    catchJ_key.rt = undefined;
-    catchJ_key.corr = undefined;
-    _catchJ_key_allKeys = [];
-    psychoJS.experiment.addData('catchJ.started', globalClock.getTime());
-    catchJMaxDuration = null;
-    // keep track of which components have finished
-    catchJComponents = [];
-    catchJComponents.push(catchJ_text);
-    catchJComponents.push(catchJ_key);
-
-    for (const thisComponent of catchJComponents)
-      if ('status' in thisComponent)
-        thisComponent.status = PsychoJS.Status.NOT_STARTED;
-    return Scheduler.Event.NEXT;
-  };
-}
-
-function catchJRoutineEachFrame() {
-  return async function () {
-    //--- Loop for each frame of Routine 'catchJ' ---
-    t = catchJClock.getTime();
-    frameN = frameN + 1;// number of completed frames (so 0 is the first frame)
-
-    // *catchJ_text* updates
-    if (t >= 0 && catchJ_text.status === PsychoJS.Status.NOT_STARTED) {
-      catchJ_text.tStart = t;  // (not accounting for frame time here)
-      catchJ_text.frameNStart = frameN;  // exact frame index
-      catchJ_text.setAutoDraw(true);
-    }
-
-    if (catchJ_text.status === PsychoJS.Status.STARTED) {
-    }
-    frameRemains = 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
-    if (catchJ_text.status === PsychoJS.Status.STARTED && t >= frameRemains) {
-      catchJ_text.tStop = t;  // not accounting for scr refresh
-      catchJ_text.frameNStop = frameN;  // exact frame index
-      catchJ_text.status = PsychoJS.Status.FINISHED;
-      catchJ_text.setAutoDraw(false);
-    }
-
-    // *catchJ_key* updates
-    if (t >= 0 && catchJ_key.status === PsychoJS.Status.NOT_STARTED) {
-      catchJ_key.tStart = t;  // (not accounting for frame time here)
-      catchJ_key.frameNStart = frameN;  // exact frame index
-      psychoJS.window.callOnFlip(function() { catchJ_key.clock.reset(); });  // t=0 on next screen flip
-      psychoJS.window.callOnFlip(function() { catchJ_key.start(); }); // start on screen flip
-      psychoJS.window.callOnFlip(function() { catchJ_key.clearEvents(); });
-    }
-
-    // if catchJ_key is active this frame...
-    if (catchJ_key.status === PsychoJS.Status.STARTED) {
-      let theseKeys = catchJ_key.getKeys({
-        keyList: ['f', 'j'],
-        waitRelease: false
-      });
-      _catchJ_key_allKeys = _catchJ_key_allKeys.concat(theseKeys);
-      if (_catchJ_key_allKeys.length > 0) {
-        catchJ_key.keys = _catchJ_key_allKeys[0].name;  // just the first key pressed
-        catchJ_key.rt = _catchJ_key_allKeys[0].rt;
-        catchJ_key.duration = _catchJ_key_allKeys[0].duration;
-        catchJ_key.corr = (catchJ_key.keys === 'j') ? 1 : 0;
-        // a response ends the routine
-        continueRoutine = false;
-      }
-    }
-    frameRemains = 2.5 - psychoJS.window.monitorFramePeriod * 0.75;// most of one frame period left
-    if (catchJ_key.status === PsychoJS.Status.STARTED && t >= frameRemains) {
-      catchJ_key.tStop = t;  // not accounting for scr refresh
-      catchJ_key.frameNStop = frameN;  // exact frame index
-      catchJ_key.status = PsychoJS.Status.FINISHED;
-    }
-
-    // check for quit (typically the Esc key)
-    if (psychoJS.experiment.experimentEnded || psychoJS.eventManager.getKeys({keyList:['escape']}).length > 0) {
-      return quitPsychoJS('The [Escape] key was pressed. Goodbye!', false);
-    }
-
-    // check if the Routine should terminate
-    if (!continueRoutine) {  // a component has requested a forced-end of Routine
-      routineForceEnded = true;
-      return Scheduler.Event.NEXT;
-    }
-
-    continueRoutine = false;  // reverts to True if at least one component still running
-    for (const thisComponent of catchJComponents)
-      if ('status' in thisComponent && thisComponent.status !== PsychoJS.Status.FINISHED) {
-        continueRoutine = true;
-        break;
-      }
-
-    // refresh the screen if continuing
-    if (continueRoutine) {
-      return Scheduler.Event.FLIP_REPEAT;
-    } else {
-      return Scheduler.Event.NEXT;
-    }
-  };
-}
-
-function catchJRoutineEnd(snapshot) {
-  return async function () {
-    //--- Ending Routine 'catchJ' ---
-    for (const thisComponent of catchJComponents) {
-      if (typeof thisComponent.setAutoDraw === 'function') {
-        thisComponent.setAutoDraw(false);
-      }
-    }
-    psychoJS.experiment.addData('catchJ.stopped', globalClock.getTime());
-    // was no response the correct answer?!
-    if (catchJ_key.keys === undefined) {
-      catchJ_key.corr = 0;  // failed to respond within the time limit
-    }
-    // update the trial handler
-    if (currentLoop instanceof MultiStairHandler) {
-      currentLoop.addResponse(catchJ_key.corr, level);
-    }
-    psychoJS.experiment.addData('catchJ_key.keys', catchJ_key.keys);
-    psychoJS.experiment.addData('catchJ_key.corr', catchJ_key.corr);
-    if (typeof catchJ_key.keys !== 'undefined') {  // we had a response
-        psychoJS.experiment.addData('catchJ_key.rt', catchJ_key.rt);
-        psychoJS.experiment.addData('catchJ_key.duration', catchJ_key.duration);
-        routineTimer.reset();
-        }
-
-    catchJ_key.stop();
-    // the Routine "catchJ" was not non-slip safe, so reset the non-slip timer
-    routineTimer.reset();
-
-    // Routines running outside a loop should always advance the datafile row
-    if (currentLoop === psychoJS.experiment) {
-      psychoJS.experiment.nextEntry(snapshot);
-    }
-    return Scheduler.Event.NEXT;
-  };
-}
-
   function importConditions(currentLoop) {
     return async function () {
       psychoJS.importAttributes(currentLoop.getCurrentTrial());

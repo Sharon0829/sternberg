@@ -1,4 +1,4 @@
-cond,condCN,load,memSet,probe,corrAns,image
+﻿cond,condCN,load,memSet,probe,corrAns,image
 neg,负性,8,S N J K Q W R V,R,f,neg/Explosion_3.jpg
 pos,正性,4,T G J Q,Q,f,pos/Lake_12.jpg
 neu,中性,4,D M F V,D,f,neu/Meerkat_1.jpg
