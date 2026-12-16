@@ -21,7 +21,7 @@ let PILOTING = util.getUrlParameters().has('__pilotToken');
 
 // --- Variable declarations (added manually; the export omitted these, causing
 // "Can't find variable" ReferenceErrors in strict ES-module mode) ---
-let currentLoop, frameDur, practice_loop, formal_a_loop, formal_b_loop, level;
+let currentLoop, frameDur, practice_loop, block1, block2, block3, block4, block5, level;
 let globalClock, routineTimer;
 let consentClock, consent_text, consent_key;
 let subjectClock, subject_text, subject_key;
@@ -87,27 +87,50 @@ flowScheduler.add(practice_loopLoopEnd);
 
 
 
-const formal_a_loopLoopScheduler = new Scheduler(psychoJS);
-flowScheduler.add(formal_a_loopLoopBegin(formal_a_loopLoopScheduler));
-flowScheduler.add(formal_a_loopLoopScheduler);
-flowScheduler.add(formal_a_loopLoopEnd);
-
+const block1LoopScheduler = new Scheduler(psychoJS);
+flowScheduler.add(block1LoopBegin(block1LoopScheduler));
+flowScheduler.add(block1LoopScheduler);
+flowScheduler.add(block1LoopEnd);
 flowScheduler.add(catchFRoutineBegin());
 flowScheduler.add(catchFRoutineEachFrame());
 flowScheduler.add(catchFRoutineEnd());
-
 flowScheduler.add(restRoutineBegin());
 flowScheduler.add(restRoutineEachFrame());
 flowScheduler.add(restRoutineEnd());
-const formal_b_loopLoopScheduler = new Scheduler(psychoJS);
-flowScheduler.add(formal_b_loopLoopBegin(formal_b_loopLoopScheduler));
-flowScheduler.add(formal_b_loopLoopScheduler);
-flowScheduler.add(formal_b_loopLoopEnd);
-
+const block2LoopScheduler = new Scheduler(psychoJS);
+flowScheduler.add(block2LoopBegin(block2LoopScheduler));
+flowScheduler.add(block2LoopScheduler);
+flowScheduler.add(block2LoopEnd);
 flowScheduler.add(catchJRoutineBegin());
 flowScheduler.add(catchJRoutineEachFrame());
 flowScheduler.add(catchJRoutineEnd());
-
+flowScheduler.add(restRoutineBegin());
+flowScheduler.add(restRoutineEachFrame());
+flowScheduler.add(restRoutineEnd());
+const block3LoopScheduler = new Scheduler(psychoJS);
+flowScheduler.add(block3LoopBegin(block3LoopScheduler));
+flowScheduler.add(block3LoopScheduler);
+flowScheduler.add(block3LoopEnd);
+flowScheduler.add(catchFRoutineBegin());
+flowScheduler.add(catchFRoutineEachFrame());
+flowScheduler.add(catchFRoutineEnd());
+flowScheduler.add(restRoutineBegin());
+flowScheduler.add(restRoutineEachFrame());
+flowScheduler.add(restRoutineEnd());
+const block4LoopScheduler = new Scheduler(psychoJS);
+flowScheduler.add(block4LoopBegin(block4LoopScheduler));
+flowScheduler.add(block4LoopScheduler);
+flowScheduler.add(block4LoopEnd);
+flowScheduler.add(catchJRoutineBegin());
+flowScheduler.add(catchJRoutineEachFrame());
+flowScheduler.add(catchJRoutineEnd());
+flowScheduler.add(restRoutineBegin());
+flowScheduler.add(restRoutineEachFrame());
+flowScheduler.add(restRoutineEnd());
+const block5LoopScheduler = new Scheduler(psychoJS);
+flowScheduler.add(block5LoopBegin(block5LoopScheduler));
+flowScheduler.add(block5LoopScheduler);
+flowScheduler.add(block5LoopEnd);
 flowScheduler.add(endRoutineBegin());
 flowScheduler.add(endRoutineEachFrame());
 flowScheduler.add(endRoutineEnd());
@@ -122,8 +145,11 @@ psychoJS.start({
         resources: [
     // resources:
     {'name': 'practice.csv', 'path': 'practice.csv'},
-    {'name': 'formal_a.csv', 'path': 'formal_a.csv'},
-    {'name': 'formal_b.csv', 'path': 'formal_b.csv'},
+    {'name': 'block1.csv', 'path': 'block1.csv'},
+    {'name': 'block2.csv', 'path': 'block2.csv'},
+    {'name': 'block3.csv', 'path': 'block3.csv'},
+    {'name': 'block4.csv', 'path': 'block4.csv'},
+    {'name': 'block5.csv', 'path': 'block5.csv'},
     {'name': 'neg/Ambulance_1.jpg', 'path': 'neg/Ambulance_1.jpg'},
     {'name': 'neg/Animal_carcass_1.jpg', 'path': 'neg/Animal_carcass_1.jpg'},
     {'name': 'neg/Animal_carcass_3.jpg', 'path': 'neg/Animal_carcass_3.jpg'},
@@ -1042,41 +1068,41 @@ function practice_loopLoopEndIteration(scheduler, snapshot) {
   };
 }
 
-function formal_a_loopLoopBegin(formal_a_loopLoopScheduler, snapshot) {
+function block1LoopBegin(block1LoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
     
     // set up handler to look after randomisation of conditions etc
-    formal_a_loop = new TrialHandler({
+    block1 = new TrialHandler({
       psychoJS: psychoJS,
       nReps: 1, method: TrialHandler.Method.RANDOM,
       extraInfo: expInfo, originPath: undefined,
-      trialList: 'formal_a.csv',
-      seed: undefined, name: 'formal_a_loop'
+      trialList: 'block1.csv',
+      seed: undefined, name: 'block1'
     });
-    psychoJS.experiment.addLoop(formal_a_loop); // add the loop to the experiment
-    currentLoop = formal_a_loop;  // we're now the current loop
+    psychoJS.experiment.addLoop(block1); // add the loop to the experiment
+    currentLoop = block1;  // we're now the current loop
     
     // Schedule all the trials in the trialList:
-    for (const thisFormal_a_loop of formal_a_loop) {
-      snapshot = formal_a_loop.getSnapshot();
-      formal_a_loopLoopScheduler.add(importConditions(snapshot));
-      formal_a_loopLoopScheduler.add(trialRoutineBegin(snapshot));
-      formal_a_loopLoopScheduler.add(trialRoutineEachFrame());
-      formal_a_loopLoopScheduler.add(trialRoutineEnd(snapshot));
-      formal_a_loopLoopScheduler.add(itiRoutineBegin(snapshot));
-      formal_a_loopLoopScheduler.add(itiRoutineEachFrame());
-      formal_a_loopLoopScheduler.add(itiRoutineEnd(snapshot));
-      formal_a_loopLoopScheduler.add(formal_a_loopLoopEndIteration(formal_a_loopLoopScheduler, snapshot));
+    for (const thisBlock1 of block1) {
+      snapshot = block1.getSnapshot();
+      block1LoopScheduler.add(importConditions(snapshot));
+      block1LoopScheduler.add(trialRoutineBegin(snapshot));
+      block1LoopScheduler.add(trialRoutineEachFrame());
+      block1LoopScheduler.add(trialRoutineEnd(snapshot));
+      block1LoopScheduler.add(itiRoutineBegin(snapshot));
+      block1LoopScheduler.add(itiRoutineEachFrame());
+      block1LoopScheduler.add(itiRoutineEnd(snapshot));
+      block1LoopScheduler.add(block1LoopEndIteration(block1LoopScheduler, snapshot));
     }
     
     return Scheduler.Event.NEXT;
   }
 }
 
-async function formal_a_loopLoopEnd() {
+async function block1LoopEnd() {
   // terminate loop
-  psychoJS.experiment.removeLoop(formal_a_loop);
+  psychoJS.experiment.removeLoop(block1);
   // update the current loop from the ExperimentHandler
   if (psychoJS.experiment._unfinishedLoops.length>0)
     currentLoop = psychoJS.experiment._unfinishedLoops.at(-1);
@@ -1085,7 +1111,7 @@ async function formal_a_loopLoopEnd() {
   return Scheduler.Event.NEXT;
 }
 
-function formal_a_loopLoopEndIteration(scheduler, snapshot) {
+function block1LoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
   return async function () {
     if (typeof snapshot !== 'undefined') {
@@ -1104,41 +1130,41 @@ function formal_a_loopLoopEndIteration(scheduler, snapshot) {
   };
 }
 
-function formal_b_loopLoopBegin(formal_b_loopLoopScheduler, snapshot) {
+function block2LoopBegin(block2LoopScheduler, snapshot) {
   return async function() {
     TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
     
     // set up handler to look after randomisation of conditions etc
-    formal_b_loop = new TrialHandler({
+    block2 = new TrialHandler({
       psychoJS: psychoJS,
       nReps: 1, method: TrialHandler.Method.RANDOM,
       extraInfo: expInfo, originPath: undefined,
-      trialList: 'formal_b.csv',
-      seed: undefined, name: 'formal_b_loop'
+      trialList: 'block2.csv',
+      seed: undefined, name: 'block2'
     });
-    psychoJS.experiment.addLoop(formal_b_loop); // add the loop to the experiment
-    currentLoop = formal_b_loop;  // we're now the current loop
+    psychoJS.experiment.addLoop(block2); // add the loop to the experiment
+    currentLoop = block2;  // we're now the current loop
     
     // Schedule all the trials in the trialList:
-    for (const thisFormal_b_loop of formal_b_loop) {
-      snapshot = formal_b_loop.getSnapshot();
-      formal_b_loopLoopScheduler.add(importConditions(snapshot));
-      formal_b_loopLoopScheduler.add(trialRoutineBegin(snapshot));
-      formal_b_loopLoopScheduler.add(trialRoutineEachFrame());
-      formal_b_loopLoopScheduler.add(trialRoutineEnd(snapshot));
-      formal_b_loopLoopScheduler.add(itiRoutineBegin(snapshot));
-      formal_b_loopLoopScheduler.add(itiRoutineEachFrame());
-      formal_b_loopLoopScheduler.add(itiRoutineEnd(snapshot));
-      formal_b_loopLoopScheduler.add(formal_b_loopLoopEndIteration(formal_b_loopLoopScheduler, snapshot));
+    for (const thisBlock2 of block2) {
+      snapshot = block2.getSnapshot();
+      block2LoopScheduler.add(importConditions(snapshot));
+      block2LoopScheduler.add(trialRoutineBegin(snapshot));
+      block2LoopScheduler.add(trialRoutineEachFrame());
+      block2LoopScheduler.add(trialRoutineEnd(snapshot));
+      block2LoopScheduler.add(itiRoutineBegin(snapshot));
+      block2LoopScheduler.add(itiRoutineEachFrame());
+      block2LoopScheduler.add(itiRoutineEnd(snapshot));
+      block2LoopScheduler.add(block2LoopEndIteration(block2LoopScheduler, snapshot));
     }
     
     return Scheduler.Event.NEXT;
   }
 }
 
-async function formal_b_loopLoopEnd() {
+async function block2LoopEnd() {
   // terminate loop
-  psychoJS.experiment.removeLoop(formal_b_loop);
+  psychoJS.experiment.removeLoop(block2);
   // update the current loop from the ExperimentHandler
   if (psychoJS.experiment._unfinishedLoops.length>0)
     currentLoop = psychoJS.experiment._unfinishedLoops.at(-1);
@@ -1147,7 +1173,193 @@ async function formal_b_loopLoopEnd() {
   return Scheduler.Event.NEXT;
 }
 
-function formal_b_loopLoopEndIteration(scheduler, snapshot) {
+function block2LoopEndIteration(scheduler, snapshot) {
+  // ------Prepare for next entry------
+  return async function () {
+    if (typeof snapshot !== 'undefined') {
+      // ------Check if user ended loop early------
+      if (snapshot.finished) {
+        // Check for and save orphaned data
+        if (psychoJS.experiment.isEntryEmpty()) {
+          psychoJS.experiment.nextEntry(snapshot);
+        }
+        scheduler.stop();
+      } else {
+        psychoJS.experiment.nextEntry(snapshot);
+      }
+    return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+function block3LoopBegin(block3LoopScheduler, snapshot) {
+  return async function() {
+    TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
+    
+    // set up handler to look after randomisation of conditions etc
+    block3 = new TrialHandler({
+      psychoJS: psychoJS,
+      nReps: 1, method: TrialHandler.Method.RANDOM,
+      extraInfo: expInfo, originPath: undefined,
+      trialList: 'block3.csv',
+      seed: undefined, name: 'block3'
+    });
+    psychoJS.experiment.addLoop(block3); // add the loop to the experiment
+    currentLoop = block3;  // we're now the current loop
+    
+    // Schedule all the trials in the trialList:
+    for (const thisBlock3 of block3) {
+      snapshot = block3.getSnapshot();
+      block3LoopScheduler.add(importConditions(snapshot));
+      block3LoopScheduler.add(trialRoutineBegin(snapshot));
+      block3LoopScheduler.add(trialRoutineEachFrame());
+      block3LoopScheduler.add(trialRoutineEnd(snapshot));
+      block3LoopScheduler.add(itiRoutineBegin(snapshot));
+      block3LoopScheduler.add(itiRoutineEachFrame());
+      block3LoopScheduler.add(itiRoutineEnd(snapshot));
+      block3LoopScheduler.add(block3LoopEndIteration(block3LoopScheduler, snapshot));
+    }
+    
+    return Scheduler.Event.NEXT;
+  }
+}
+
+async function block3LoopEnd() {
+  // terminate loop
+  psychoJS.experiment.removeLoop(block3);
+  // update the current loop from the ExperimentHandler
+  if (psychoJS.experiment._unfinishedLoops.length>0)
+    currentLoop = psychoJS.experiment._unfinishedLoops.at(-1);
+  else
+    currentLoop = psychoJS.experiment;  // so we use addData from the experiment
+  return Scheduler.Event.NEXT;
+}
+
+function block3LoopEndIteration(scheduler, snapshot) {
+  // ------Prepare for next entry------
+  return async function () {
+    if (typeof snapshot !== 'undefined') {
+      // ------Check if user ended loop early------
+      if (snapshot.finished) {
+        // Check for and save orphaned data
+        if (psychoJS.experiment.isEntryEmpty()) {
+          psychoJS.experiment.nextEntry(snapshot);
+        }
+        scheduler.stop();
+      } else {
+        psychoJS.experiment.nextEntry(snapshot);
+      }
+    return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+function block4LoopBegin(block4LoopScheduler, snapshot) {
+  return async function() {
+    TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
+    
+    // set up handler to look after randomisation of conditions etc
+    block4 = new TrialHandler({
+      psychoJS: psychoJS,
+      nReps: 1, method: TrialHandler.Method.RANDOM,
+      extraInfo: expInfo, originPath: undefined,
+      trialList: 'block4.csv',
+      seed: undefined, name: 'block4'
+    });
+    psychoJS.experiment.addLoop(block4); // add the loop to the experiment
+    currentLoop = block4;  // we're now the current loop
+    
+    // Schedule all the trials in the trialList:
+    for (const thisBlock4 of block4) {
+      snapshot = block4.getSnapshot();
+      block4LoopScheduler.add(importConditions(snapshot));
+      block4LoopScheduler.add(trialRoutineBegin(snapshot));
+      block4LoopScheduler.add(trialRoutineEachFrame());
+      block4LoopScheduler.add(trialRoutineEnd(snapshot));
+      block4LoopScheduler.add(itiRoutineBegin(snapshot));
+      block4LoopScheduler.add(itiRoutineEachFrame());
+      block4LoopScheduler.add(itiRoutineEnd(snapshot));
+      block4LoopScheduler.add(block4LoopEndIteration(block4LoopScheduler, snapshot));
+    }
+    
+    return Scheduler.Event.NEXT;
+  }
+}
+
+async function block4LoopEnd() {
+  // terminate loop
+  psychoJS.experiment.removeLoop(block4);
+  // update the current loop from the ExperimentHandler
+  if (psychoJS.experiment._unfinishedLoops.length>0)
+    currentLoop = psychoJS.experiment._unfinishedLoops.at(-1);
+  else
+    currentLoop = psychoJS.experiment;  // so we use addData from the experiment
+  return Scheduler.Event.NEXT;
+}
+
+function block4LoopEndIteration(scheduler, snapshot) {
+  // ------Prepare for next entry------
+  return async function () {
+    if (typeof snapshot !== 'undefined') {
+      // ------Check if user ended loop early------
+      if (snapshot.finished) {
+        // Check for and save orphaned data
+        if (psychoJS.experiment.isEntryEmpty()) {
+          psychoJS.experiment.nextEntry(snapshot);
+        }
+        scheduler.stop();
+      } else {
+        psychoJS.experiment.nextEntry(snapshot);
+      }
+    return Scheduler.Event.NEXT;
+    }
+  };
+}
+
+function block5LoopBegin(block5LoopScheduler, snapshot) {
+  return async function() {
+    TrialHandler.fromSnapshot(snapshot); // update internal variables (.thisN etc) of the loop
+    
+    // set up handler to look after randomisation of conditions etc
+    block5 = new TrialHandler({
+      psychoJS: psychoJS,
+      nReps: 1, method: TrialHandler.Method.RANDOM,
+      extraInfo: expInfo, originPath: undefined,
+      trialList: 'block5.csv',
+      seed: undefined, name: 'block5'
+    });
+    psychoJS.experiment.addLoop(block5); // add the loop to the experiment
+    currentLoop = block5;  // we're now the current loop
+    
+    // Schedule all the trials in the trialList:
+    for (const thisBlock5 of block5) {
+      snapshot = block5.getSnapshot();
+      block5LoopScheduler.add(importConditions(snapshot));
+      block5LoopScheduler.add(trialRoutineBegin(snapshot));
+      block5LoopScheduler.add(trialRoutineEachFrame());
+      block5LoopScheduler.add(trialRoutineEnd(snapshot));
+      block5LoopScheduler.add(itiRoutineBegin(snapshot));
+      block5LoopScheduler.add(itiRoutineEachFrame());
+      block5LoopScheduler.add(itiRoutineEnd(snapshot));
+      block5LoopScheduler.add(block5LoopEndIteration(block5LoopScheduler, snapshot));
+    }
+    
+    return Scheduler.Event.NEXT;
+  }
+}
+
+async function block5LoopEnd() {
+  // terminate loop
+  psychoJS.experiment.removeLoop(block5);
+  // update the current loop from the ExperimentHandler
+  if (psychoJS.experiment._unfinishedLoops.length>0)
+    currentLoop = psychoJS.experiment._unfinishedLoops.at(-1);
+  else
+    currentLoop = psychoJS.experiment;  // so we use addData from the experiment
+  return Scheduler.Event.NEXT;
+}
+
+function block5LoopEndIteration(scheduler, snapshot) {
   // ------Prepare for next entry------
   return async function () {
     if (typeof snapshot !== 'undefined') {

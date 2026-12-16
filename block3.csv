@@ -1,0 +1,91 @@
+﻿cond,condCN,load,memSet,probe,corrAns,image
+pos,正性,6,F D H M C J,H,f,pos/Dog_20.jpg
+neg,负性,8,L S M J Q T C F,C,f,neg/Wolf_2.jpg
+neg,负性,6,N Z W D G V,Z,f,neg/Fire_9.jpg
+neu,中性,4,Z T P W,Z,f,neu/City_1.jpg
+neg,负性,8,R L C P J S K F,N,j,neg/Destruction_4.jpg
+neg,负性,8,S D J B C N F Y,Z,j,neg/Tornado_1.jpg
+pos,正性,4,S Y C P,S,f,pos/Fireworks_6.jpg
+pos,正性,8,R X S G N H Q C,P,j,pos/Fireworks_4.jpg
+pos,正性,4,Q S D X,X,f,pos/Sunset_1.jpg
+pos,正性,6,S M Y N D Z,S,f,pos/Cat_11.jpg
+neg,负性,4,R X Y V,Y,f,neg/Explosion_3.jpg
+pos,正性,4,H P G V,V,f,pos/Dog_4.jpg
+neg,负性,6,M Q R W K T,Q,f,neg/Car_crash_3.jpg
+neg,负性,6,W N P S L M,G,j,neg/Shark_4.jpg
+pos,正性,6,W K F S X G,C,j,pos/Cat_11.jpg
+neu,中性,4,G C M T,C,f,neu/Sky_1.jpg
+neg,负性,4,X K B D,X,f,neg/Animal_carcass_3.jpg
+pos,正性,8,Z M D T F Y Q J,J,f,pos/Sunset_2.jpg
+neu,中性,8,T H W C V X R S,D,j,neu/Cat_8.jpg
+pos,正性,4,N X B D,W,j,pos/Dog_21.jpg
+neu,中性,6,F J B S N R,G,j,neu/Volcano_1.jpg
+pos,正性,4,M X L V,M,f,pos/Cat_10.jpg
+neu,中性,6,M T B D Q S,T,f,neu/Fire_4.jpg
+neg,负性,4,Q C T K,L,j,neg/Plane_crash_4.jpg
+neg,负性,6,X M D K F R,S,j,neg/Destruction_3.jpg
+pos,正性,8,G Y Q C X N P F,G,f,pos/Money_1.jpg
+neu,中性,8,V S Z P D F B R,P,f,neu/Dog_attack_2.jpg
+pos,正性,4,Z P D W,S,j,pos/Penguins_2.jpg
+neu,中性,6,G B W H R T,N,j,neu/Car_race_3.jpg
+neg,负性,6,G T F J S L,F,f,neg/Snake_5.jpg
+neu,中性,8,X T L C D Z S Y,Q,j,neu/Rocks_1.jpg
+neu,中性,6,C X W J P M,D,j,neu/Dog_17.jpg
+pos,正性,4,M Y X D,Y,f,pos/Cat_2.jpg
+neu,中性,4,Z V X K,G,j,neu/Traffic_1.jpg
+neu,中性,6,G N T V S Z,P,j,neu/Tiger_2.jpg
+pos,正性,4,F S B Z,K,j,pos/Dessert_6.jpg
+neg,负性,8,Z S C J L G Y T,T,f,neg/Snake_1.jpg
+pos,正性,4,R T Z S,S,f,pos/Fireworks_2.jpg
+neg,负性,4,F D G W,C,j,neg/Pigeon_6.jpg
+neu,中性,8,W X H R T C Y N,Y,f,neu/Acorns_1.jpg
+neu,中性,4,P S C Z,V,j,neu/Sky_1.jpg
+pos,正性,6,G D K P Q C,V,j,pos/Lake_9.jpg
+neg,负性,8,G S W T P N L Q,L,f,neg/Destruction_4.jpg
+neu,中性,6,F Q P N X G,H,j,neu/Pinecone_4.jpg
+neg,负性,4,Z L V T,M,j,neg/Jail_3.jpg
+neg,负性,6,T Y D S R J,J,f,neg/Fire_7.jpg
+neg,负性,6,W G L C Z M,T,j,neg/Garbage_dump_8.jpg
+neu,中性,8,L Q K S Z N G M,L,f,neu/Car_race_1.jpg
+pos,正性,8,P W Q F T K D V,W,f,pos/Penguins_2.jpg
+pos,正性,8,P B N V J Y X T,S,j,pos/Cat_2.jpg
+neg,负性,6,K F J N Y H,G,j,neg/Dog_26.jpg
+neg,负性,8,X N B H L C D P,R,j,neg/Jail_3.jpg
+neu,中性,4,M L G N,M,f,neu/Volcano_1.jpg
+neu,中性,6,V W F N K S,V,f,neu/Street_1.jpg
+pos,正性,4,H D X B,D,f,pos/Dog_12.jpg
+pos,正性,6,P J M X K S,M,f,pos/Nature_1.jpg
+neu,中性,4,C Q P L,B,j,neu/Monkey_1.jpg
+neu,中性,8,M B J X F T S V,Y,j,neu/Galaxy_3.jpg
+pos,正性,6,M Z G H B Q,X,j,pos/Beach_5.jpg
+neg,负性,4,Y D K Q,Y,f,neg/Dog_31.jpg
+neu,中性,4,V W B Q,Y,j,neu/Pigeon_2.jpg
+neu,中性,4,Z H G D,W,j,neu/Paperclips_2.jpg
+neg,负性,8,B Y W N K D X R,P,j,neg/Explosion_6.jpg
+pos,正性,8,C Y Q N G B W K,L,j,pos/Fireworks_1.jpg
+neu,中性,8,K P W Q R H N M,X,j,neu/Building_1.jpg
+neg,负性,6,R X L N K D,H,j,neg/Plane_crash_3.jpg
+neu,中性,6,R J Z V T C,S,j,neu/Street_1.jpg
+pos,正性,8,C M B N L F Z H,B,f,pos/Fireworks_6.jpg
+neu,中性,4,Q N H T,Y,j,neu/Flowers_10.jpg
+neg,负性,4,C V D H,C,f,neg/Car_accident_4.jpg
+pos,正性,8,V X Z G F S D T,G,f,pos/Cat_4.jpg
+neg,负性,4,F K J X,X,f,neg/Explosion_6.jpg
+neg,负性,4,G C M P,D,j,neg/Explosion_6.jpg
+neg,负性,6,Q T Z K G B,Q,f,neg/Snake_4.jpg
+pos,正性,6,F H S X N R,F,f,pos/Chipmunk_3.jpg
+neg,负性,8,M R F G C V W K,D,j,neg/Explosion_3.jpg
+pos,正性,8,M H D C Z V K P,S,j,pos/Flowers_5.jpg
+pos,正性,6,R W T C D L,M,j,pos/Dog_20.jpg
+neu,中性,6,M D P S L T,G,j,neu/Dog_11.jpg
+neg,负性,8,V X N F S W L K,V,f,neg/Garbage_dump_8.jpg
+neu,中性,6,K Q M S D C,Q,f,neu/Dog_1.jpg
+pos,正性,6,S C H R Q T,B,j,pos/Penguins_1.jpg
+neg,负性,4,L C R B,Z,j,neg/Snake_1.jpg
+neu,中性,4,H J G L,H,f,neu/Pig_1.jpg
+neg,负性,8,W C D K M Z P Y,P,f,neg/Plane_crash_1.jpg
+neu,中性,8,C G V M K N W S,N,f,neu/Ornament_1.jpg
+neu,中性,8,X T D V S C K Z,K,f,neu/City_1.jpg
+pos,正性,8,Y D J S X R P K,R,f,pos/Fireworks_6.jpg
+pos,正性,6,X T J W K G,X,f,pos/Sunset_4.jpg
+neu,中性,8,S P D W J C G V,S,f,neu/Bird_4.jpg
