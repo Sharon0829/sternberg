@@ -18,19 +18,31 @@ let expInfo = {
     'session': '001',
 };
 let PILOTING = util.getUrlParameters().has('__pilotToken');
-// 手动补齐的 let 声明（PsychoPy 导出漏掉的）
-let currentLoop = undefined, continueRoutine = true, routineForceEnded = false;
-let t, frameDur, frameN, frameRemains, snapshot;
+// --- Variable declarations (added manually; the export omitted these, causing
+// "Can't find variable" ReferenceErrors in strict ES-module mode) ---
+let currentLoop, frameDur, practice_loop, formal_a_loop, formal_b_loop, level;
 let globalClock, routineTimer;
-let consentClock, consentComponents, consentMaxDuration, consentMaxDurationReached, consent_text, consent_key, _consent_key_allKeys;
-let subjectClock, subjectComponents, subjectMaxDuration, subjectMaxDurationReached, subject_text, subject_key, _subject_key_allKeys;
-let instructionsClock, instructionsComponents, instructionsMaxDuration, instructionsMaxDurationReached, instr_text, instr_key, _instr_key_allKeys;
-let trialClock, trialComponents, trialMaxDuration, trialMaxDurationReached, fixation, memSetStim, img, probeStim, key_resp, _key_resp_allKeys;
-let feedbackClock, feedbackComponents, feedbackMaxDuration, feedbackMaxDurationReached, fb_text;
-let itiClock, itiComponents, itiMaxDuration, itiMaxDurationReached, iti_blank;
-let restClock, restComponents, restMaxDuration, restMaxDurationReached, break_text;
-let endClock, endComponents, endMaxDuration, endMaxDurationReached, end_text, end_key, _end_key_allKeys;
-let practice_loop, formal_a_loop, formal_b_loop;
+let consentClock, consent_text, consent_key;
+let subjectClock, subject_text, subject_key;
+let instructionsClock, instr_text, instr_key;
+let trialClock, fixation, memSetStim, img, probeStim, key_resp;
+let feedbackClock, fb_text;
+let itiClock, iti_blank;
+let restClock, break_text;
+let endClock, end_text, end_key;
+let t, frameN, frameRemains, continueRoutine, routineForceEnded;
+let consentMaxDuration, consentMaxDurationReached, consentComponents, _consent_key_allKeys;
+let subjectMaxDuration, subjectMaxDurationReached, subjectComponents, _subject_key_allKeys;
+let instructionsMaxDuration, instructionsMaxDurationReached, instructionsComponents, _instr_key_allKeys;
+let trialMaxDuration, trialMaxDurationReached, trialComponents, _key_resp_allKeys;
+let feedbackMaxDuration, feedbackMaxDurationReached, feedbackComponents;
+let itiMaxDuration, itiMaxDurationReached, itiComponents;
+let restMaxDuration, restMaxDurationReached, restComponents;
+let endMaxDuration, endMaxDurationReached, endComponents, _end_key_allKeys;
+let catchFClock, catchF_text, catchF_key;
+let catchJClock, catchJ_text, catchJ_key;
+let catchFMaxDuration, catchFMaxDurationReached, catchFComponents, _catchF_key_allKeys;
+let catchJMaxDuration, catchJMaxDurationReached, catchJComponents, _catchJ_key_allKeys;
 
 // Start code blocks for 'Before Experiment'
 // init psychoJS:
